@@ -39,7 +39,7 @@ function AboutPage() {
     { Icon: Mic, zh: "教育论坛与人物访谈", en: "Educational Forums & Interviews",
       zhDesc: "邀请来自世界各地的学者、教育家、牧者及各领域实践者共同分享经验。",
       enDesc: "Hosting interviews, forums, and conversations with scholars, educators, pastors, and practitioners from around the world." },
-    { Icon: Bridge, zh: "文化理解与桥梁建设", en: "Cultural Understanding & Bridge Building",
+    { Icon: Waypoints, zh: "文化理解与桥梁建设", en: "Cultural Understanding & Bridge Building",
       zhDesc: "促进不同文化、神学传统和社会群体之间的理解、尊重、和解与合作。",
       enDesc: "Promoting mutual respect, reconciliation, and cooperation across cultural, theological, and social differences." },
   ];
