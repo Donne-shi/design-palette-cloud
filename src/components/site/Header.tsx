@@ -9,7 +9,7 @@ import logoAsset from "@/assets/mbi-logo.png.asset.json";
 const nav = [
   { to: "/", zh: "首页", en: "Home" },
   { to: "/about", zh: "关于我们", en: "About" },
-  { to: "/news", zh: "新闻与评论", en: "News" },
+  { to: "/news", zh: "新闻与评论", en: "News & Commentary" },
   { to: "/events", zh: "活动", en: "Events" },
   { to: "/theology", zh: "神学争鸣", en: "Theology" },
   { to: "/cultural-exchange", zh: "文化交流", en: "Exchange" },
