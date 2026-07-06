@@ -3,7 +3,7 @@ import { SiteShell, PageHero } from "@/components/site/SiteShell";
 import { useLang } from "@/lib/i18n";
 import {
   Compass, Sparkles, MessagesSquare, HandHeart, Check, X as XIcon,
-  Globe2, BookOpen, Users, Heart, Handshake, GraduationCap, Landmark, Mic, Bridge,
+  Globe2, BookOpen, Users, Heart, Handshake, GraduationCap, Landmark, Mic, Waypoints,
 } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
