@@ -117,7 +117,7 @@ function Home() {
         </div>
       </section>
 
-      {/* NEWS — dynamic */}
+      {/* NEWS — curated latest */}
       <section className="bg-secondary/40 border-y border-border/70">
         <div className="container-prose py-24">
           <div className="flex items-end justify-between mb-12">
@@ -129,33 +129,35 @@ function Home() {
               {t("查看全部", "View all")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          {articles.length === 0 ? (
-            <p className="text-muted-foreground">{t("暂无文章，敬请期待。", "No articles yet. Stay tuned.")}</p>
-          ) : (
-            <ul className="divide-y divide-border/70">
-              {articles.map((a: PublicArticle) => {
-                const title = pickLocalized(lang, { zh: a.title_zh, en: a.title_en, es: a.title_es });
-                const subtitle = lang === "zh" ? (a.title_en ?? "") : (lang === "en" ? a.title_zh : (a.title_en ?? a.title_zh));
-                const excerpt = pickLocalized(lang, { zh: a.excerpt_zh, en: a.excerpt_en, es: a.excerpt_es });
-                return (
-                  <li key={a.id} className="py-7 first:pt-0">
-                    <Link
-                      to="/news/$slug"
-                      params={{ slug: a.slug || a.id }}
-                      className="group block"
-                    >
-                      <p className="eyebrow text-foreground/60">{a.category || "Article"} · {fmtDate(a.published_at || a.created_at)}</p>
-                      <h3 className="serif text-2xl md:text-3xl mt-2 leading-snug group-hover:text-accent transition-colors">{title}</h3>
-                      {subtitle && lang !== "en" && <p className="serif italic text-base text-stone-warm mt-1">{subtitle}</p>}
-                      {excerpt && <p className="mt-3 text-[0.95rem] text-foreground/75 leading-relaxed line-clamp-2 max-w-3xl">{excerpt}</p>}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          <ul className="divide-y divide-border/70">
+            {newsItems.map((n, i) => (
+              <li key={i} className="py-7 first:pt-0">
+                <a
+                  href={n.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block"
+                >
+                  {n.category && <p className="eyebrow text-foreground/60">{n.category}{n.source ? ` · ${n.source}` : ""}</p>}
+                  <h3 className="serif text-2xl md:text-3xl mt-2 leading-snug group-hover:text-accent transition-colors">{n.title}</h3>
+                  <p className="mt-3 text-[0.95rem] text-foreground/75 leading-relaxed line-clamp-2 max-w-3xl">{n.summary}</p>
+                  {n.source && (
+                    <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-accent">
+                      <ExternalLink className="h-3.5 w-3.5" /> {n.source}
+                    </p>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 sm:hidden">
+            <Link to="/news" className="inline-flex text-sm uppercase tracking-widest text-accent items-center gap-1.5">
+              {t("查看全部", "View all")} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
+
 
       {/* THEOLOGY FORUM */}
       <section className="container-prose py-24 md:py-32">
