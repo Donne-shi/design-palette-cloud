@@ -22,14 +22,12 @@ export const Route = createFileRoute("/")({
     links: [{ rel: "canonical", href: "/" }],
   }),
   loader: async () => {
-    const [articles, events, issues] = await Promise.all([
-      listPublishedArticles(),
+    const [events, issues] = await Promise.all([
       listPublishedEvents(),
       listPublishedIssues(),
     ]);
     return {
-      articles: articles.slice(0, 3),
-      events: events.filter(e => !e.start_at || new Date(e.start_at) >= new Date()).slice(0, 3),
+      events: events.filter((e: PublicEvent) => !e.start_at || new Date(e.start_at) >= new Date()).slice(0, 3),
       latestIssue: issues[0] ?? null,
     };
   },
