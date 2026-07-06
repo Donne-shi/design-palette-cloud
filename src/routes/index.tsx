@@ -45,7 +45,8 @@ function fmtDate(s: string | null | undefined) {
 
 function Home() {
   const { t, lang } = useLang();
-  const { articles, events, latestIssue } = Route.useLoaderData();
+  const { events, latestIssue } = Route.useLoaderData();
+  const newsItems = latestNews.slice(0, 4);
 
   return (
     <SiteShell>
