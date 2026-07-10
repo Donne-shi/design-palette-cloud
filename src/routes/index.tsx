@@ -273,37 +273,26 @@ function Home() {
             />
           </div>
           <div>
-            <p className="eyebrow mb-3">
-              {t("桥梁季刊", "Bridge Quarterly")}
-              {latestIssue && ` · Vol. ${latestIssue.volume} No. ${latestIssue.issue_number}`}
-            </p>
+            <p className="eyebrow mb-3 text-accent">MBI Journal · The Editorial Voice of MBI</p>
             <h2 className="serif text-4xl md:text-5xl leading-tight">
-              {latestIssue
-                ? pickLocalized(lang, { zh: latestIssue.title_zh, en: latestIssue.title_en, es: latestIssue.title_es })
-                : t("电子期刊即将上线", "Journal coming soon")}
+              {t("MBI 期刊", "MBI Journal")}
             </h2>
-            {latestIssue && (
-              <p className="mt-6 text-foreground/80 leading-relaxed">
-                {pickLocalized(lang, { zh: latestIssue.summary_zh, en: latestIssue.summary_en, es: latestIssue.summary_es })}
-              </p>
-            )}
-            <div className="mt-8 flex flex-wrap gap-3">
-              {latestIssue ? (
-                <>
-                  <Link to="/journal/$id" params={{ id: latestIssue.id }} className="bg-accent text-accent-foreground px-6 py-3 text-sm tracking-widest uppercase">
-                    {t("阅读本期", "Read this issue")}
-                  </Link>
-                  {latestIssue.pdf_url && (
-                    <a href={latestIssue.pdf_url} target="_blank" rel="noopener" className="border border-foreground/30 px-6 py-3 text-sm tracking-widest uppercase">PDF</a>
-                  )}
-                </>
-              ) : (
-                <Link to="/journal" className="border border-foreground/30 px-6 py-3 text-sm tracking-widest uppercase">
-                  {t("查看所有期次", "Browse issues")}
-                </Link>
+            <p className="mt-4 serif italic text-lg text-stone-warm">
+              {t("第 001 期 · 筹备中", "Issue No. 001 — In Preparation")}
+            </p>
+            <p className="mt-6 text-foreground/80 leading-relaxed">
+              {t(
+                "MBI 期刊的创刊号正在筹备中，将刊载围绕神学、教育、文化与公共议题的原创论文、反思、访谈与书评。",
+                "The inaugural issue of the MBI Journal is currently in preparation. Featuring original essays, reflections, interviews, and book reviews on theology, education, culture, and public life."
               )}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/journal" className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 text-sm tracking-widest uppercase">
+                {t("进入期刊", "Explore the Journal")} <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
+
         </div>
       </section>
 
