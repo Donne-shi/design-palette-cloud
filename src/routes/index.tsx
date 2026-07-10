@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, ExternalLink, Globe2, Heart, MessageSquareQuote, Mic, Newspaper, Users } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, Globe2, Heart, Users } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { useLang } from "@/lib/i18n";
 import { pickLocalized } from "@/lib/pickLocalized";
