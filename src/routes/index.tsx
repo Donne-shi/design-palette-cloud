@@ -298,12 +298,21 @@ function Home() {
 
       {/* CLOSING */}
       <section className="container-prose py-32 text-center">
-        <p className="eyebrow mb-6">Truth · Grace · Dialogue · Service · Hope</p>
+        <p className="eyebrow mb-6 text-accent">Truth · Grace · Understanding</p>
         <p className="serif text-3xl md:text-5xl leading-tight max-w-4xl mx-auto">
-          {t("让福音成为文化之间的桥梁。", "Let the Gospel be a bridge between cultures.")}
+          {t(
+            "以教育、对话与相互理解，跨越文化、基督教传统与当代议题，搭建桥梁。",
+            "Building bridges across cultures, Christian traditions, and contemporary issues through education, dialogue, and mutual understanding."
+          )}
         </p>
+        <blockquote className="mt-10 serif italic text-xl md:text-2xl text-foreground/80 max-w-2xl mx-auto">
+          &ldquo;{t(
+            "我们并非要抹去彼此的差异，而是要在差异之上搭建桥梁。",
+            "We do not seek to erase our differences, but to build bridges across them."
+          )}&rdquo;
+        </blockquote>
         <Link to="/about" className="inline-flex items-center gap-2 mt-10 text-sm uppercase tracking-widest text-accent">
-          {t("了解我们的愿景与原则", "Read our vision & principles")} <ArrowRight className="h-4 w-4" />
+          {t("了解 MBI", "Learn More About MBI")} <ArrowRight className="h-4 w-4" />
         </Link>
       </section>
     </SiteShell>
