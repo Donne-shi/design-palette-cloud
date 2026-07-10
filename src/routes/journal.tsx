@@ -9,10 +9,10 @@ export const Route = createFileRoute("/journal")({
   loader: () => listPublishedIssues(),
   head: () => ({
     meta: [
-      { title: "Bridge Quarterly · MBI" },
-      { name: "description", content: "Bridge Quarterly: studies, theology, social observation, cultural commentary and ministry case studies." },
-      { property: "og:title", content: "Bridge Quarterly — MBI" },
-      { property: "og:description", content: "Quarterly long-form essays at the intersection of faith, culture, and public life." },
+      { title: "MBI Journal · The Editorial Voice of MBI" },
+      { name: "description", content: "MBI Journal — original essays, reflections, conversations, and reviews on theology, education, culture, and public life." },
+      { property: "og:title", content: "MBI Journal — The Editorial Voice of MBI" },
+      { property: "og:description", content: "Original essays, reflections, interviews, and book reviews on theology, education, culture, and public life." },
       { property: "og:url", content: "https://bridgeaway.org/journal" },
     ],
     links: [{ rel: "canonical", href: "https://bridgeaway.org/journal" }],
