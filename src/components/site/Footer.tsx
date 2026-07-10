@@ -82,7 +82,7 @@ export function Footer() {
               "Receive updates on new articles, interviews, educational resources, events, and future issues of the MBI Journal."
             )}
           </p>
-          <form onSubmit={subscribe} className="flex flex-col sm:flex-row gap-2">
+          <form id="footer-subscribe" onSubmit={subscribe} className="flex flex-col sm:flex-row gap-2">
             <input
               type="email"
               required
