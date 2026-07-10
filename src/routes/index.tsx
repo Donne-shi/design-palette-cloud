@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, ExternalLink, Globe2, Heart, MessageSquareQuote, Mic, Newspaper, Users } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, Globe2, Heart, Users } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { useLang } from "@/lib/i18n";
 import { pickLocalized } from "@/lib/pickLocalized";
@@ -181,21 +181,48 @@ function Home() {
         </div>
       </section>
 
-      {/* EVENTS — dynamic */}
+      {/* CONVERSATIONS & EVENTS — dynamic */}
       <section className="bg-primary text-primary-foreground">
         <div className="container-prose py-24">
-          <div className="flex items-end justify-between mb-12">
+          <div className="flex items-end justify-between mb-6">
             <div>
-              <p className="eyebrow mb-3 text-primary-foreground/60">Cultural Exchange</p>
-              <h2 className="serif text-4xl md:text-5xl">{t("文化交流活动", "Where conversations happen")}</h2>
+              <p className="eyebrow mb-3 text-primary-foreground/60">Conversations & Events</p>
+              <h2 className="serif text-4xl md:text-5xl">{t("对话与活动", "Conversations & Events")}</h2>
             </div>
             <Link to="/events" className="hidden sm:inline-flex text-sm uppercase tracking-widest items-center gap-1.5 text-primary-foreground/80 hover:text-accent">
-              {t("全部活动", "All events")} <ArrowRight className="h-4 w-4" />
+              {t("全部活动", "Explore Events")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          {events.length === 0 ? (
-            <p className="text-primary-foreground/70">{t("暂无活动安排。", "No upcoming events.")}</p>
-          ) : (
+          <p className="max-w-2xl text-primary-foreground/80 leading-relaxed mb-12">
+            {t(
+              "通过访谈、教育论坛与跨文化对话，将人们联结在一起。",
+              "Bringing people together through interviews, educational forums, and cross-cultural dialogue."
+            )}
+          </p>
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <div className="border border-primary-foreground/15 p-6">
+              <p className="eyebrow text-accent mb-3">Featured Interview</p>
+              <p className="serif text-lg leading-snug">{t(
+                "与参与 MBI 对谈的学者、教育者与事工领袖相见。",
+                "Meet the scholars, educators, and ministry leaders joining MBI conversations."
+              )}</p>
+            </div>
+            <div className="border border-primary-foreground/15 p-6">
+              <p className="eyebrow text-accent mb-3">Educational Forums</p>
+              <p className="serif text-lg leading-snug">{t(
+                "公共讨论与学习活动正在筹备之中。",
+                "Public discussions and learning events are currently in development."
+              )}</p>
+            </div>
+            <div className="border border-primary-foreground/15 p-6">
+              <p className="eyebrow text-accent mb-3">Upcoming Initiatives</p>
+              <p className="serif text-lg leading-snug">{t(
+                "新的访谈、论坛与合作项目即将公布。",
+                "New interviews, forums, and collaborative projects will be announced soon."
+              )}</p>
+            </div>
+          </div>
+          {events.length === 0 ? null : (
             <div className="grid md:grid-cols-3 gap-6">
               {events.map((e: PublicEvent) => {
                 const title = pickLocalized(lang, { zh: e.title_zh, en: e.title_en, es: e.title_es });
@@ -223,31 +250,14 @@ function Home() {
               })}
             </div>
           )}
+          <div className="mt-10">
+            <Link to="/events" className="inline-flex text-sm uppercase tracking-widest items-center gap-1.5 text-accent">
+              {t("探索活动", "Explore Events")} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* FAITH & PUBLIC LIFE */}
-      <section className="container-prose py-24 md:py-32">
-        <div className="max-w-3xl">
-          <p className="eyebrow mb-3">Faith & Public Life</p>
-          <h2 className="serif text-4xl md:text-5xl leading-tight">
-            {t("公共议题与信仰观察——避免精英主义，倾听普通人的声音。", "Faith in public life — voices of ordinary people, not just elites.")}
-          </h2>
-        </div>
-        <div className="mt-14 grid md:grid-cols-3 gap-10">
-          {[
-            { icon: Newspaper, zh: "美国政府与宗教", en: "Government & Religion", body: t("新政策解读、宗教自由案例、法院判决分析。", "Policy analysis, religious-liberty cases, court rulings.") },
-            { icon: MessageSquareQuote, zh: "信仰回应", en: "Faithful Responses", body: t("邀请神学家与牧者就伦理、教育、家庭等议题作出回应。", "Theologians and pastors respond to ethics, education, family.") },
-            { icon: Mic, zh: "普通人的声音", en: "Ordinary Voices", body: t("教师、企业主、家庭主妇、留学生——真实的故事。", "Teachers, business owners, homemakers, students — real stories.") },
-          ].map(({ icon: Icon, zh, en, body }) => (
-            <div key={en} className="border-t-2 border-accent pt-6">
-              <Icon className="h-6 w-6 text-accent mb-4" />
-              <h3 className="serif text-2xl">{t(zh, en)}</h3>
-              <p className="mt-4 text-foreground/75 leading-relaxed">{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* JOURNAL — dynamic latest issue */}
       <section className="bg-secondary/40 border-y border-border/70">
@@ -263,48 +273,46 @@ function Home() {
             />
           </div>
           <div>
-            <p className="eyebrow mb-3">
-              {t("桥梁季刊", "Bridge Quarterly")}
-              {latestIssue && ` · Vol. ${latestIssue.volume} No. ${latestIssue.issue_number}`}
-            </p>
+            <p className="eyebrow mb-3 text-accent">MBI Journal · The Editorial Voice of MBI</p>
             <h2 className="serif text-4xl md:text-5xl leading-tight">
-              {latestIssue
-                ? pickLocalized(lang, { zh: latestIssue.title_zh, en: latestIssue.title_en, es: latestIssue.title_es })
-                : t("电子期刊即将上线", "Journal coming soon")}
+              {t("MBI 期刊", "MBI Journal")}
             </h2>
-            {latestIssue && (
-              <p className="mt-6 text-foreground/80 leading-relaxed">
-                {pickLocalized(lang, { zh: latestIssue.summary_zh, en: latestIssue.summary_en, es: latestIssue.summary_es })}
-              </p>
-            )}
-            <div className="mt-8 flex flex-wrap gap-3">
-              {latestIssue ? (
-                <>
-                  <Link to="/journal/$id" params={{ id: latestIssue.id }} className="bg-accent text-accent-foreground px-6 py-3 text-sm tracking-widest uppercase">
-                    {t("阅读本期", "Read this issue")}
-                  </Link>
-                  {latestIssue.pdf_url && (
-                    <a href={latestIssue.pdf_url} target="_blank" rel="noopener" className="border border-foreground/30 px-6 py-3 text-sm tracking-widest uppercase">PDF</a>
-                  )}
-                </>
-              ) : (
-                <Link to="/journal" className="border border-foreground/30 px-6 py-3 text-sm tracking-widest uppercase">
-                  {t("查看所有期次", "Browse issues")}
-                </Link>
+            <p className="mt-4 serif italic text-lg text-stone-warm">
+              {t("第 001 期 · 筹备中", "Issue No. 001 — In Preparation")}
+            </p>
+            <p className="mt-6 text-foreground/80 leading-relaxed">
+              {t(
+                "MBI 期刊的创刊号正在筹备中，将刊载围绕神学、教育、文化与公共议题的原创论文、反思、访谈与书评。",
+                "The inaugural issue of the MBI Journal is currently in preparation. Featuring original essays, reflections, interviews, and book reviews on theology, education, culture, and public life."
               )}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/journal" className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 text-sm tracking-widest uppercase">
+                {t("进入期刊", "Explore the Journal")} <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
+
         </div>
       </section>
 
       {/* CLOSING */}
       <section className="container-prose py-32 text-center">
-        <p className="eyebrow mb-6">Truth · Grace · Dialogue · Service · Hope</p>
+        <p className="eyebrow mb-6 text-accent">Truth · Grace · Understanding</p>
         <p className="serif text-3xl md:text-5xl leading-tight max-w-4xl mx-auto">
-          {t("让福音成为文化之间的桥梁。", "Let the Gospel be a bridge between cultures.")}
+          {t(
+            "以教育、对话与相互理解，跨越文化、基督教传统与当代议题，搭建桥梁。",
+            "Building bridges across cultures, Christian traditions, and contemporary issues through education, dialogue, and mutual understanding."
+          )}
         </p>
+        <blockquote className="mt-10 serif italic text-xl md:text-2xl text-foreground/80 max-w-2xl mx-auto">
+          &ldquo;{t(
+            "我们并非要抹去彼此的差异，而是要在差异之上搭建桥梁。",
+            "We do not seek to erase our differences, but to build bridges across them."
+          )}&rdquo;
+        </blockquote>
         <Link to="/about" className="inline-flex items-center gap-2 mt-10 text-sm uppercase tracking-widest text-accent">
-          {t("了解我们的愿景与原则", "Read our vision & principles")} <ArrowRight className="h-4 w-4" />
+          {t("了解 MBI", "Learn More About MBI")} <ArrowRight className="h-4 w-4" />
         </Link>
       </section>
     </SiteShell>

@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell, PageHero } from "@/components/site/SiteShell";
 import { useLang } from "@/lib/i18n";
-import { BookMarked, Globe2, Home, Cpu, Landmark } from "lucide-react";
+import { BookOpen, Play, GraduationCap, BarChart3, Compass, Wrench, ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/resources")({
   head: () => ({
     meta: [
       { title: "Resources · MBI" },
-      { name: "description", content: "Theology, mission, family education, AI & faith, and public issues research." },
+      { name: "description", content: "Books, articles, courses, videos, research, and digital tools from trusted Christian organizations." },
       { property: "og:title", content: "Resources — MBI" },
-      { property: "og:description", content: "Theology, mission, family education, AI & faith, public issues." },
+      { property: "og:description", content: "Trusted resources for lifelong learning, faithful leadership, and meaningful dialogue." },
       { property: "og:url", content: "/resources" },
     ],
     links: [{ rel: "canonical", href: "/resources" }],
@@ -17,42 +17,157 @@ export const Route = createFileRoute("/resources")({
   component: Resources,
 });
 
+type Item = { title: string; author?: string; url: string };
+type Section = { key: string; Icon: React.ComponentType<{ className?: string }>; en: string; zh: string; blurb: { en: string; zh: string }; items: Item[] };
+
+const sections: Section[] = [
+  {
+    key: "read",
+    Icon: BookOpen,
+    en: "Read",
+    zh: "阅读",
+    blurb: {
+      en: "Essential books and classic writings that continue to shape Christian thought.",
+      zh: "持续塑造基督教思想的经典著作。",
+    },
+    items: [
+      { title: "Mere Christianity", author: "C. S. Lewis", url: "https://www.harpercollins.com/products/mere-christianity-c-s-lewis" },
+      { title: "The Mission of God", author: "Christopher J. H. Wright", url: "https://ivpress.com/the-mission-of-god" },
+      { title: "Center Church", author: "Timothy Keller", url: "https://zondervan.com/products/center-church" },
+      { title: "The Cost of Discipleship", author: "Dietrich Bonhoeffer", url: "https://www.scmpress.co.uk/products/the-cost-of-discipleship" },
+      { title: "Dominion", author: "Tom Holland", url: "https://basicbooks.com/titles/tom-holland/dominion/9780465093502/" },
+    ],
+  },
+  {
+    key: "watch",
+    Icon: Play,
+    en: "Watch & Listen",
+    zh: "观看与聆听",
+    blurb: {
+      en: "Lectures, interviews, documentaries, and podcasts.",
+      zh: "讲座、访谈、纪录片与播客。",
+    },
+    items: [
+      { title: "BibleProject", url: "https://bibleproject.com" },
+      { title: "The Veritas Forum", url: "https://www.veritas.org" },
+      { title: "The Trinity Forum Conversations", url: "https://www.ttf.org/conversations/" },
+      { title: "Unbelievable? Podcast", url: "https://www.premierunbelievable.com" },
+      { title: "Ask N. T. Wright Anything Podcast", url: "https://www.askntwright.com" },
+    ],
+  },
+  {
+    key: "learn",
+    Icon: GraduationCap,
+    en: "Learn",
+    zh: "学习",
+    blurb: {
+      en: "Courses, classrooms, and guided Bible learning.",
+      zh: "课程、课堂与引导式圣经学习。",
+    },
+    items: [
+      { title: "BibleProject Classroom", url: "https://bibleproject.com/classroom/" },
+      { title: "BiblicalTraining", url: "https://www.biblicaltraining.org" },
+      { title: "Thirdmill", url: "https://thirdmill.org" },
+      { title: "Christianity Explored", url: "https://www.christianityexplored.org" },
+      { title: "Alpha", url: "https://alpha.org" },
+    ],
+  },
+  {
+    key: "research",
+    Icon: BarChart3,
+    en: "Research",
+    zh: "研究",
+    blurb: {
+      en: "Research reports, statistics, and global trends.",
+      zh: "研究报告、统计数据与全球趋势。",
+    },
+    items: [
+      { title: "Pew Research Center – Religion", url: "https://www.pewresearch.org/religion" },
+      { title: "Barna Group", url: "https://www.barna.com" },
+      { title: "Center for the Study of Global Christianity", url: "https://www.gordonconwell.edu/center-for-global-christianity" },
+      { title: "Open Doors World Watch List", url: "https://www.opendoors.org" },
+      { title: "UNESCO Education", url: "https://www.unesco.org/en/education" },
+    ],
+  },
+  {
+    key: "discover",
+    Icon: Compass,
+    en: "Discover",
+    zh: "发现",
+    blurb: {
+      en: "Trusted organizations and ministries worth following.",
+      zh: "值得关注的机构与事工。",
+    },
+    items: [
+      { title: "Lausanne Movement", url: "https://lausanne.org" },
+      { title: "Langham Partnership", url: "https://langham.org" },
+      { title: "Comment Magazine", url: "https://comment.org" },
+      { title: "First Things", url: "https://www.firstthings.com" },
+      { title: "BioLogos", url: "https://biologos.org" },
+    ],
+  },
+  {
+    key: "tools",
+    Icon: Wrench,
+    en: "Tools",
+    zh: "工具",
+    blurb: {
+      en: "Practical tools for Bible study, teaching, research, and ministry.",
+      zh: "圣经研读、教学、研究与事工的实用工具。",
+    },
+    items: [
+      { title: "Logos Bible Software", url: "https://www.logos.com" },
+      { title: "STEP Bible", url: "https://www.stepbible.org" },
+      { title: "Blue Letter Bible", url: "https://www.blueletterbible.org" },
+      { title: "Bible Gateway", url: "https://www.biblegateway.com" },
+      { title: "YouVersion Bible App", url: "https://www.youversion.com" },
+    ],
+  },
+];
+
 function Resources() {
   const { t } = useLang();
-  const cats = [
-    { Icon: BookMarked, zh: "神学资源", en: "Theology" },
-    { Icon: Globe2, zh: "宣教资源", en: "Mission" },
-    { Icon: Home, zh: "家庭教育", en: "Family Education" },
-    { Icon: Cpu, zh: "AI 与信仰", en: "AI & Faith" },
-    { Icon: Landmark, zh: "公共议题研究", en: "Public Issues Research" },
-  ];
   return (
     <SiteShell>
       <PageHero
         eyebrow="Resources"
-        titleZh={t("可以阅读、可以下载、可以使用的资源。", "Resources to read, download, and put to use.")}
-        titleEn={t("Resources to read, download, and put to use.", "可读、可下载、可使用。")}
-        lead={t("PDF、视频、PPT、课程——为牧者、教师、家庭与一般读者预备的资源。", "PDFs, video, slides and courses for pastors, teachers, families and general readers.")}
+        titleZh={t("值得信赖的学习资源", "Trusted resources for lifelong learning")}
+        titleEn=""
+        lead={t(
+          "我们从世界各地值得信赖的基督教机构收集了书籍、文章、课程、视频、研究与数字工具，以支持终身学习、忠信领导与有意义的对话。",
+          "We have gathered books, articles, courses, videos, research, and digital tools from trusted Christian organizations around the world to support lifelong learning, faithful leadership, and meaningful dialogue."
+        )}
       />
-      <section className="container-prose py-20">
-        <p className="eyebrow mb-6">{t("资源分类", "Categories")}</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {cats.map(({ Icon, zh, en }) => (
-            <div key={en} className="border border-border p-6">
-              <Icon className="h-5 w-5 text-accent mb-3" />
-              <h3 className="serif text-xl">{t(zh, en)}</h3>
-              <p className="serif italic text-sm text-stone-warm mt-1">{t(en, zh)}</p>
+
+      {sections.map(({ key, Icon, en, zh, blurb, items }, idx) => (
+        <section key={key} className={idx % 2 === 0 ? "container-prose py-16" : "bg-secondary/40 border-y border-border/70"}>
+          <div className={idx % 2 === 0 ? "" : "container-prose py-16"}>
+            <div className="flex items-center gap-3 mb-2">
+              <Icon className="h-6 w-6 text-accent" />
+              <h2 className="serif text-3xl md:text-4xl">{t(zh, en)}</h2>
             </div>
-          ))}
-        </div>
-      </section>
-      <section className="container-prose pb-32 text-center">
-        <p className="eyebrow mb-6 text-accent">Coming Soon</p>
-        <h2 className="serif text-4xl md:text-5xl">{t("敬请期待", "Stay tuned")}</h2>
-        <p className="mt-6 text-foreground/70 max-w-lg mx-auto">
-          {t("资源素材正在整理中，第一批资料将很快上线。", "Materials are being curated — the first resources will be available soon.")}
-        </p>
-      </section>
+            <p className="text-foreground/75 leading-relaxed mb-8 max-w-2xl">{t(blurb.zh, blurb.en)}</p>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {items.map((it) => (
+                <li key={it.url}>
+                  <a
+                    href={it.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block border border-border bg-card p-5 hover:border-accent transition-colors h-full"
+                  >
+                    <p className="serif text-lg leading-snug group-hover:text-accent">{it.title}</p>
+                    {it.author && <p className="serif italic text-sm text-stone-warm mt-1">{it.author}</p>}
+                    <p className="mt-3 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-accent">
+                      <ExternalLink className="h-3 w-3" /> Visit
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
     </SiteShell>
   );
 }

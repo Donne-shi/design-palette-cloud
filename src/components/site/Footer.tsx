@@ -35,20 +35,24 @@ export function Footer() {
             <img src={logoAsset.url} alt="Multicultural Bridge Initiative" width={44} height={44} className="h-11 w-auto" />
             <Ornament className="hidden sm:flex" />
           </div>
-          <p className="serif text-2xl leading-snug text-foreground max-w-md mt-6">
+          <p className="eyebrow mt-6 text-accent">Truth · Grace · Understanding</p>
+          <p className="serif text-2xl leading-snug text-foreground max-w-md mt-4">
             {t(
-              "以福音连接文化，以真理回应时代，以恩典促进对话。",
-              "Building bridges across cultures through the Gospel — truth, grace, dialogue."
+              "以教育、对话与相互理解，跨越文化、基督教传统与当代议题，搭建桥梁。",
+              "Building bridges across cultures, Christian traditions, and contemporary issues through education, dialogue, and mutual understanding."
             )}
           </p>
-          <p className="mt-6 text-sm text-muted-foreground max-w-md">
-            {t(
-              "Multicultural Bridge Initiative · 一个连接福音信仰、公共议题与跨文化交流的平台。",
-              "A platform connecting Gospel faith, public discourse, and cross-cultural exchange."
-            )}
-          </p>
-          <div className="mt-6 flex items-center gap-4 text-stone-warm">
-            <a aria-label="Email" href="mailto:hello@mbi.example" className="hover:text-accent transition-colors"><Mail className="h-4 w-4" /></a>
+          <blockquote className="mt-6 serif italic text-base text-foreground/80 border-l-2 border-accent/60 pl-4 max-w-md">
+            &ldquo;{t(
+              "我们并非要抹去彼此的差异，而是要在差异之上搭建桥梁。",
+              "We do not seek to erase our differences, but to build bridges across them."
+            )}&rdquo;
+          </blockquote>
+          <Link to="/about" className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-accent hover:underline">
+            {t("了解 MBI", "Learn More About MBI")} →
+          </Link>
+          <div className="mt-8 flex items-center gap-4 text-stone-warm">
+            <a aria-label="Email" href="mailto:INFO.BRIDGEAWAY@GMAIL.COM" className="hover:text-accent transition-colors"><Mail className="h-4 w-4" /></a>
             <a aria-label="Twitter" href="#" className="hover:text-accent transition-colors"><Twitter className="h-4 w-4" /></a>
             <a aria-label="YouTube" href="#" className="hover:text-accent transition-colors"><Youtube className="h-4 w-4" /></a>
             <a aria-label="GitHub" href="#" className="hover:text-accent transition-colors"><Github className="h-4 w-4" /></a>
@@ -60,8 +64,8 @@ export function Footer() {
           <p className="eyebrow mb-4">{t("导航", "Sitemap")}</p>
           <ul className="space-y-2 text-foreground/80">
             <li><Link to="/about" className="link-underline">{t("关于我们", "About")}</Link></li>
-            <li><Link to="/journal" className="link-underline">{t("电子期刊", "Journal")}</Link></li>
-            <li><Link to="/theology" className="link-underline">{t("神学争鸣", "Theology Forum")}</Link></li>
+            <li><Link to="/journal" className="link-underline">{t("MBI 期刊", "MBI Journal")}</Link></li>
+            <li><Link to="/theology" className="link-underline">{t("神学论坛", "Theology Forum")}</Link></li>
             <li><Link to="/resources" className="link-underline">{t("资源中心", "Resources")}</Link></li>
             <li><Link to="/contact" className="link-underline">{t("联系我们", "Contact")}</Link></li>
           </ul>
@@ -71,17 +75,20 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-4">
-          <p className="eyebrow mb-4">{t("订阅电子期刊", "Subscribe")}</p>
+          <p className="eyebrow mb-4">{t("保持联系", "Stay Connected")}</p>
           <p className="text-sm text-muted-foreground mb-4">
-            {t("每季度一期《桥梁》Bridge Quarterly。无垃圾邮件，可随时退订。", "Bridge Quarterly, four times a year. No spam, unsubscribe anytime.")}
+            {t(
+              "接收新文章、访谈、教育资源、活动以及 MBI 期刊新一期的更新。",
+              "Receive updates on new articles, interviews, educational resources, events, and future issues of the MBI Journal."
+            )}
           </p>
-          <form onSubmit={subscribe} className="flex flex-col sm:flex-row gap-2">
+          <form id="footer-subscribe" onSubmit={subscribe} className="flex flex-col sm:flex-row gap-2">
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("您的邮箱", "your@email.com")}
+              placeholder="your@email.com"
               className="flex-1 bg-background border border-input px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-accent"
             />
             <button
@@ -91,6 +98,12 @@ export function Footer() {
               <Send className="h-3.5 w-3.5" /> {loading ? "…" : t("订阅", "Subscribe")}
             </button>
           </form>
+          <p className="mt-3 text-xs text-muted-foreground">
+            {t(
+              "您的邮箱仅用于 MBI 更新，可随时退订。",
+              "Your email will only be used for MBI updates. You may unsubscribe at any time."
+            )}
+          </p>
         </div>
       </div>
       <div className="border-t border-border/70">
