@@ -200,10 +200,10 @@ function ContactPage() {
         <div className="container-prose">
           <p className="eyebrow mb-3">Stay Connected</p>
           <h2 className="serif text-3xl mb-8">{t("持续关注 MBI 的工作", "Follow the work of MBI")}</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <Link to="/journal" className="group border border-border bg-card p-5 hover:border-accent transition-colors">
               <Library className="h-5 w-5 text-accent mb-3" />
-              <p className="serif text-lg group-hover:text-accent">{t("期刊", "Journal")}</p>
+              <p className="serif text-lg group-hover:text-accent">{t("阅读期刊", "Read the Journal")}</p>
             </Link>
             <Link to="/news" className="group border border-border bg-card p-5 hover:border-accent transition-colors">
               <Newspaper className="h-5 w-5 text-accent mb-3" />
@@ -217,13 +217,29 @@ function ContactPage() {
               <Compass className="h-5 w-5 text-accent mb-3" />
               <p className="serif text-lg group-hover:text-accent">{t("资源", "Resources")}</p>
             </Link>
+            <a href="#footer-subscribe" className="group border border-border bg-card p-5 hover:border-accent transition-colors">
+              <Mail className="h-5 w-5 text-accent mb-3" />
+              <p className="serif text-lg group-hover:text-accent">{t("订阅更新", "Subscribe for updates")}</p>
+            </a>
           </div>
         </div>
       </section>
 
       {/* Closing pull-quote */}
       <section className="container-prose py-24 text-center">
-        <blockquote className="serif italic text-2xl md:text-3xl leading-snug text-foreground max-w-3xl mx-auto border-t border-b border-accent/40 py-8">
+        <p className="serif text-2xl md:text-3xl leading-snug max-w-3xl mx-auto">
+          {t(
+            "每一段有意义的合作，都始于一次对话。",
+            "Every meaningful partnership begins with a conversation."
+          )}
+        </p>
+        <p className="mt-6 text-foreground/80 max-w-2xl mx-auto leading-relaxed">
+          {t(
+            "无论您是学者、教育者、牧者、学生、记者、事工领袖，或是关心真诚对话的朋友——我们都乐于聆听。",
+            "Whether you're a scholar, educator, pastor, student, journalist, ministry leader, or simply someone who cares about thoughtful dialogue, we'd be glad to hear from you."
+          )}
+        </p>
+        <blockquote className="mt-10 serif italic text-2xl md:text-3xl leading-snug text-foreground max-w-3xl mx-auto border-t border-b border-accent/40 py-8">
           &ldquo;{t(
             "让我们在真理、恩典与理解中，继续搭建桥梁。",
             "Let's continue building bridges through truth, grace, and understanding."
