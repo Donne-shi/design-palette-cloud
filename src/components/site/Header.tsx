@@ -12,9 +12,8 @@ const nav = [
   { to: "/news", zh: "新闻与评论", en: "News & Commentary" },
   { to: "/events", zh: "活动", en: "Events" },
   { to: "/theology", zh: "神学争鸣", en: "Theology" },
-  { to: "/cultural-exchange", zh: "文化交流", en: "Exchange" },
-  { to: "/faith-public", zh: "公共议题", en: "Public Life" },
-  { to: "/journal", zh: "电子期刊", en: "Journal" },
+  { to: "/cultural-exchange", zh: "对话与活动", en: "Conversations & Events" },
+  { to: "/journal", zh: "MBI 期刊", en: "MBI Journal" },
   { to: "/resources", zh: "资源中心", en: "Resources" },
   { to: "/contact", zh: "联系我们", en: "Contact" },
 ] as const;
