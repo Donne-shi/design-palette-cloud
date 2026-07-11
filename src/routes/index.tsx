@@ -87,29 +87,57 @@ function Home() {
         <div className="grid md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
             <span className="rule mb-6" />
-            <p className="eyebrow mb-4">{t("我们是谁", "Who we are")}</p>
+            <p className="eyebrow mb-4">{t("我们是谁", "Who We Are")}</p>
             <h2 className="serif text-4xl md:text-5xl leading-tight">
-              {t("在多元社会中，坚持真理、实践恩典、促进理解。", "Truth, grace, and understanding in a pluralistic society.")}
+              {t(
+                "在多元世界中坚守真理、恩典与理解。",
+                "Truth, Grace, and Understanding in a Pluralistic World."
+              )}
             </h2>
           </div>
           <div className="md:col-span-7 md:pl-10 md:border-l border-border">
             <p className="text-lg text-foreground/80 leading-relaxed">
               {t(
-                "多元文化桥梁计划致力于推动跨文化理解、促进健康神学讨论、关注公共议题中的信仰声音、服务普通家庭与社区，并将福音与社会责任结合。",
-                "MBI exists to advance cross-cultural understanding, foster healthy theological discussion, bring a faithful voice to public issues, serve everyday families and communities, and connect the Gospel with social responsibility."
+                "MBI 是一个国际性的非营利事工，致力于通过教育、对话与相互理解，跨越文化、基督教传统与全球社群搭建桥梁。我们鼓励深思熟虑的交流，传递圣经的智慧，并在文化与神学的差异之上培养更深的理解。",
+                "MBI is an international nonprofit initiative dedicated to building bridges across cultures, Christian traditions, and global communities through education, dialogue, and mutual understanding. We encourage thoughtful conversations, promote biblical wisdom, and cultivate greater understanding across cultural and theological differences."
               )}
             </p>
             <div className="mt-10 grid sm:grid-cols-2 gap-6">
               {[
-                { icon: Globe2, zh: "跨文化交流", en: "Cross-cultural exchange" },
-                { icon: BookOpen, zh: "神学反思", en: "Theological reflection" },
-                { icon: Users, zh: "社区参与", en: "Community engagement" },
-                { icon: Heart, zh: "公共见证", en: "Public witness" },
-              ].map(({ icon: Icon, zh, en }) => (
-                <div key={en} className="flex gap-4">
+                {
+                  icon: Globe2,
+                  zhTitle: "跨文化对话",
+                  enTitle: "Cross-cultural Dialogue",
+                  zhBody: "通过教育、交谈与真诚的关系，在不同文化间建立理解。",
+                  enBody: "Building understanding across cultures through education, conversation, and meaningful relationships.",
+                },
+                {
+                  icon: BookOpen,
+                  zhTitle: "神学反思",
+                  enTitle: "Theological Reflection",
+                  zhBody: "以真理、恩典与思想的严谨探索圣经与基督教思想。",
+                  enBody: "Exploring Scripture and Christian thought with truth, grace, and intellectual integrity.",
+                },
+                {
+                  icon: Users,
+                  zhTitle: "教育事工",
+                  enTitle: "Educational Initiatives",
+                  zhBody: "通过论坛、访谈与学习资源，装备教育者、学生、教会与社区。",
+                  enBody: "Equipping educators, students, churches, and communities through forums, interviews, and learning resources.",
+                },
+                {
+                  icon: Heart,
+                  zhTitle: "全球合作",
+                  enTitle: "Global Partnerships",
+                  zhBody: "连接基督徒领袖、机构与组织，促成合作与彼此学习。",
+                  enBody: "Connecting Christian leaders, institutions, and organizations for collaboration and mutual learning.",
+                },
+              ].map(({ icon: Icon, zhTitle, enTitle, zhBody, enBody }) => (
+                <div key={enTitle} className="flex gap-4">
                   <Icon className="h-5 w-5 mt-1 text-accent shrink-0" />
                   <div>
-                    <p className="serif text-lg">{t(zh, en)}</p>
+                    <p className="serif text-lg">{t(zhTitle, enTitle)}</p>
+                    <p className="mt-1.5 text-sm text-foreground/70 leading-relaxed">{t(zhBody, enBody)}</p>
                   </div>
                 </div>
               ))}
@@ -117,6 +145,7 @@ function Home() {
           </div>
         </div>
       </section>
+
 
       {/* NEWS — curated latest */}
       <section className="bg-secondary/40 border-y border-border/70">
