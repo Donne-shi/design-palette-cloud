@@ -189,27 +189,101 @@ function Home() {
       </section>
 
 
-      {/* THEOLOGY FORUM */}
+      {/* THEOLOGY */}
       <section className="container-prose py-24 md:py-32">
         <div className="grid md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
             <img src={theologyImg} alt="" loading="lazy" width={1280} height={896} className="w-full aspect-[4/5] object-cover" />
+            <Link to="/theology" className="inline-flex items-center gap-2 mt-8 text-sm uppercase tracking-widest text-accent">
+              {t("进入神学栏目", "Enter Theology")} <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
           <div className="md:col-span-7 md:pl-6">
-            <p className="eyebrow mb-3">Theology Forum</p>
-            <h2 className="serif text-4xl md:text-5xl leading-tight">{t("神学争鸣", "A forum for theology in truth and love")}</h2>
+            <p className="eyebrow mb-3">Theology</p>
+            <h2 className="serif text-4xl md:text-5xl leading-tight">
+              {t("圣经真理与当代世界的对话。", "Biblical truth in conversation with today's world.")}
+            </h2>
             <p className="mt-6 text-lg text-foreground/80 leading-relaxed">
               {t(
-                "我们邀请不同传统的神学家与牧者，就当代教会与社会的关键问题展开严谨而温和的讨论：圣经解释、教会与社会、神学家观点。",
-                "We invite theologians and pastors from different traditions to engage rigorously and graciously with today's key questions — Scripture, church and society, voices in conversation."
+                "以圣经与基督教思想为根基，理解文化、教育、领导力、科技与公共生活。",
+                "Exploring Scripture and Christian thought to better understand culture, education, leadership, technology, and public life."
               )}
             </p>
-            <Link to="/theology" className="inline-flex items-center gap-2 mt-10 text-sm uppercase tracking-widest text-accent">
-              {t("进入神学争鸣", "Enter the forum")} <ArrowRight className="h-4 w-4" />
-            </Link>
+
+            <ul className="mt-10 space-y-8">
+              <li>
+                <p className="eyebrow text-foreground/60">Lausanne Movement</p>
+                <a
+                  href="https://lausanne.org/report/state-of-the-great-commission/christian-faith-and-technology"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block mt-2"
+                >
+                  <h3 className="serif text-2xl leading-snug group-hover:text-accent transition-colors">
+                    Christian Faith and Technology
+                  </h3>
+                  <p className="mt-2 text-[0.95rem] text-foreground/75 leading-relaxed">
+                    {t(
+                      "基督徒当如何在忠于圣经真理、维护人的尊严与教会使命的前提下，回应新兴科技？",
+                      "How should Christians engage emerging technologies while remaining faithful to biblical truth, human dignity, and the mission of the Church?"
+                    )}
+                  </p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-accent">
+                    <ExternalLink className="h-3.5 w-3.5" /> Lausanne Movement
+                  </p>
+                </a>
+              </li>
+
+              <li>
+                <p className="eyebrow text-foreground/60">Timothy Dalrymple · Christianity Today</p>
+                <a
+                  href="https://www.christianitytoday.com/2023/06/generative-ai-image-god-artificial-intelligence-editorial/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block mt-2"
+                >
+                  <h3 className="serif text-2xl leading-snug group-hover:text-accent transition-colors">
+                    When We Make Intelligence in Our Image
+                  </h3>
+                  <p className="mt-2 text-[0.95rem] text-foreground/75 leading-relaxed">
+                    {t(
+                      "关于人工智能、创造力，以及在生成式 AI 时代承载神形象之意义的神学反思。",
+                      "A theological reflection on artificial intelligence, creativity, and what it means to bear the image of God in the age of generative AI."
+                    )}
+                  </p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-accent">
+                    <ExternalLink className="h-3.5 w-3.5" /> Christianity Today
+                  </p>
+                </a>
+              </li>
+
+              <li>
+                <p className="eyebrow text-foreground/60">Lausanne Movement</p>
+                <a
+                  href="https://lausanne.org/content/covenant/lausanne-covenant"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block mt-2"
+                >
+                  <h3 className="serif text-2xl leading-snug group-hover:text-accent transition-colors">
+                    The Lausanne Covenant
+                  </h3>
+                  <p className="mt-2 text-[0.95rem] text-foreground/75 leading-relaxed">
+                    {t(
+                      "关于福音、教会、宣教以及基督徒在当代世界之责任的最具影响力的福音派宣言之一。",
+                      "One of the most influential evangelical statements on the Gospel, the Church, mission, and Christian responsibility in the modern world."
+                    )}
+                  </p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-accent">
+                    <ExternalLink className="h-3.5 w-3.5" /> Lausanne Movement
+                  </p>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
+
 
       {/* CONVERSATIONS & EVENTS — dynamic */}
       <section className="bg-primary text-primary-foreground">
