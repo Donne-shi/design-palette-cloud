@@ -59,26 +59,27 @@ function Home() {
         <div className="relative container-prose pt-28 pb-32 md:pt-40 md:pb-44">
           <p className="eyebrow mb-5 text-accent">Multicultural Bridge Initiative</p>
           <h1 className="serif text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.98] text-foreground max-w-4xl">
-            {t("让福音成为文化之间的桥梁。", "Building Bridges Across Cultures Through the Gospel.")}
+            {t("以真理、恩典与理解搭建桥梁。", "Building Bridges Through Truth, Grace, and Understanding.")}
           </h1>
-          <p className="mt-8 max-w-xl text-base md:text-lg text-foreground/80 leading-relaxed">
+          <p className="mt-8 max-w-2xl text-base md:text-lg text-foreground/80 leading-relaxed">
             {t(
-              "我们是一个致力于跨文化理解、健康神学讨论与公共议题参与的平台——为普通家庭、教会与社区服务。",
-              "A platform for cross-cultural understanding, sound theological discussion, and public engagement — serving families, churches, and communities."
+              "MBI 是一个国际性的教育事工，致力于促进跨文化理解、鼓励健康的神学对话，并以圣经的视角回应当今文化与公共议题。",
+              "An international educational initiative dedicated to fostering cross-cultural understanding, encouraging healthy theological dialogue, and engaging today's cultural and public questions from a biblical perspective."
             )}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/news" className="bg-accent text-accent-foreground px-6 py-3 text-sm tracking-[0.18em] uppercase inline-flex items-center gap-2 hover:bg-accent/90">
-              {t("阅读最新文章", "Latest essays")} <ArrowRight className="h-4 w-4" />
+            <Link to="/journal" className="bg-accent text-accent-foreground px-6 py-3 text-sm tracking-[0.18em] uppercase inline-flex items-center gap-2 hover:bg-accent/90">
+              {t("进入期刊", "Explore the Journal")} <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/journal" className="border border-foreground/30 text-foreground px-6 py-3 text-sm tracking-[0.18em] uppercase hover:border-accent hover:text-accent">
-              {t("订阅电子期刊", "Subscribe to journal")}
+            <Link to="/news" className="border border-foreground/30 text-foreground px-6 py-3 text-sm tracking-[0.18em] uppercase hover:border-accent hover:text-accent">
+              {t("最新新闻", "Latest News")}
             </Link>
-            <Link to="/events" className="px-6 py-3 text-sm tracking-[0.18em] uppercase text-foreground/70 hover:text-accent">
-              {t("参与活动", "Upcoming events")} →
+            <Link to="/about" className="px-6 py-3 text-sm tracking-[0.18em] uppercase text-foreground/70 hover:text-accent">
+              {t("关于 MBI", "About MBI")} →
             </Link>
           </div>
         </div>
+
       </section>
 
       {/* MISSION */}
