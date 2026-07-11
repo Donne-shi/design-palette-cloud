@@ -59,26 +59,27 @@ function Home() {
         <div className="relative container-prose pt-28 pb-32 md:pt-40 md:pb-44">
           <p className="eyebrow mb-5 text-accent">Multicultural Bridge Initiative</p>
           <h1 className="serif text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.98] text-foreground max-w-4xl">
-            {t("让福音成为文化之间的桥梁。", "Building Bridges Across Cultures Through the Gospel.")}
+            {t("以真理、恩典与理解搭建桥梁。", "Building Bridges Through Truth, Grace, and Understanding.")}
           </h1>
-          <p className="mt-8 max-w-xl text-base md:text-lg text-foreground/80 leading-relaxed">
+          <p className="mt-8 max-w-2xl text-base md:text-lg text-foreground/80 leading-relaxed">
             {t(
-              "我们是一个致力于跨文化理解、健康神学讨论与公共议题参与的平台——为普通家庭、教会与社区服务。",
-              "A platform for cross-cultural understanding, sound theological discussion, and public engagement — serving families, churches, and communities."
+              "MBI 是一个国际性的教育事工，致力于促进跨文化理解、鼓励健康的神学对话，并以圣经的视角回应当今文化与公共议题。",
+              "An international educational initiative dedicated to fostering cross-cultural understanding, encouraging healthy theological dialogue, and engaging today's cultural and public questions from a biblical perspective."
             )}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/news" className="bg-accent text-accent-foreground px-6 py-3 text-sm tracking-[0.18em] uppercase inline-flex items-center gap-2 hover:bg-accent/90">
-              {t("阅读最新文章", "Latest essays")} <ArrowRight className="h-4 w-4" />
+            <Link to="/journal" className="bg-accent text-accent-foreground px-6 py-3 text-sm tracking-[0.18em] uppercase inline-flex items-center gap-2 hover:bg-accent/90">
+              {t("进入期刊", "Explore the Journal")} <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/journal" className="border border-foreground/30 text-foreground px-6 py-3 text-sm tracking-[0.18em] uppercase hover:border-accent hover:text-accent">
-              {t("订阅电子期刊", "Subscribe to journal")}
+            <Link to="/news" className="border border-foreground/30 text-foreground px-6 py-3 text-sm tracking-[0.18em] uppercase hover:border-accent hover:text-accent">
+              {t("最新新闻", "Latest News")}
             </Link>
-            <Link to="/events" className="px-6 py-3 text-sm tracking-[0.18em] uppercase text-foreground/70 hover:text-accent">
-              {t("参与活动", "Upcoming events")} →
+            <Link to="/about" className="px-6 py-3 text-sm tracking-[0.18em] uppercase text-foreground/70 hover:text-accent">
+              {t("关于 MBI", "About MBI")} →
             </Link>
           </div>
         </div>
+
       </section>
 
       {/* MISSION */}
@@ -86,29 +87,57 @@ function Home() {
         <div className="grid md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
             <span className="rule mb-6" />
-            <p className="eyebrow mb-4">{t("我们是谁", "Who we are")}</p>
+            <p className="eyebrow mb-4">{t("我们是谁", "Who We Are")}</p>
             <h2 className="serif text-4xl md:text-5xl leading-tight">
-              {t("在多元社会中，坚持真理、实践恩典、促进理解。", "Truth, grace, and understanding in a pluralistic society.")}
+              {t(
+                "在多元世界中坚守真理、恩典与理解。",
+                "Truth, Grace, and Understanding in a Pluralistic World."
+              )}
             </h2>
           </div>
           <div className="md:col-span-7 md:pl-10 md:border-l border-border">
             <p className="text-lg text-foreground/80 leading-relaxed">
               {t(
-                "多元文化桥梁计划致力于推动跨文化理解、促进健康神学讨论、关注公共议题中的信仰声音、服务普通家庭与社区，并将福音与社会责任结合。",
-                "MBI exists to advance cross-cultural understanding, foster healthy theological discussion, bring a faithful voice to public issues, serve everyday families and communities, and connect the Gospel with social responsibility."
+                "MBI 是一个国际性的非营利事工，致力于通过教育、对话与相互理解，跨越文化、基督教传统与全球社群搭建桥梁。我们鼓励深思熟虑的交流，传递圣经的智慧，并在文化与神学的差异之上培养更深的理解。",
+                "MBI is an international nonprofit initiative dedicated to building bridges across cultures, Christian traditions, and global communities through education, dialogue, and mutual understanding. We encourage thoughtful conversations, promote biblical wisdom, and cultivate greater understanding across cultural and theological differences."
               )}
             </p>
             <div className="mt-10 grid sm:grid-cols-2 gap-6">
               {[
-                { icon: Globe2, zh: "跨文化交流", en: "Cross-cultural exchange" },
-                { icon: BookOpen, zh: "神学反思", en: "Theological reflection" },
-                { icon: Users, zh: "社区参与", en: "Community engagement" },
-                { icon: Heart, zh: "公共见证", en: "Public witness" },
-              ].map(({ icon: Icon, zh, en }) => (
-                <div key={en} className="flex gap-4">
+                {
+                  icon: Globe2,
+                  zhTitle: "跨文化对话",
+                  enTitle: "Cross-cultural Dialogue",
+                  zhBody: "通过教育、交谈与真诚的关系，在不同文化间建立理解。",
+                  enBody: "Building understanding across cultures through education, conversation, and meaningful relationships.",
+                },
+                {
+                  icon: BookOpen,
+                  zhTitle: "神学反思",
+                  enTitle: "Theological Reflection",
+                  zhBody: "以真理、恩典与思想的严谨探索圣经与基督教思想。",
+                  enBody: "Exploring Scripture and Christian thought with truth, grace, and intellectual integrity.",
+                },
+                {
+                  icon: Users,
+                  zhTitle: "教育事工",
+                  enTitle: "Educational Initiatives",
+                  zhBody: "通过论坛、访谈与学习资源，装备教育者、学生、教会与社区。",
+                  enBody: "Equipping educators, students, churches, and communities through forums, interviews, and learning resources.",
+                },
+                {
+                  icon: Heart,
+                  zhTitle: "全球合作",
+                  enTitle: "Global Partnerships",
+                  zhBody: "连接基督徒领袖、机构与组织，促成合作与彼此学习。",
+                  enBody: "Connecting Christian leaders, institutions, and organizations for collaboration and mutual learning.",
+                },
+              ].map(({ icon: Icon, zhTitle, enTitle, zhBody, enBody }) => (
+                <div key={enTitle} className="flex gap-4">
                   <Icon className="h-5 w-5 mt-1 text-accent shrink-0" />
                   <div>
-                    <p className="serif text-lg">{t(zh, en)}</p>
+                    <p className="serif text-lg">{t(zhTitle, enTitle)}</p>
+                    <p className="mt-1.5 text-sm text-foreground/70 leading-relaxed">{t(zhBody, enBody)}</p>
                   </div>
                 </div>
               ))}
@@ -116,6 +145,7 @@ function Home() {
           </div>
         </div>
       </section>
+
 
       {/* NEWS — curated latest */}
       <section className="bg-secondary/40 border-y border-border/70">
@@ -159,27 +189,101 @@ function Home() {
       </section>
 
 
-      {/* THEOLOGY FORUM */}
+      {/* THEOLOGY */}
       <section className="container-prose py-24 md:py-32">
         <div className="grid md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
             <img src={theologyImg} alt="" loading="lazy" width={1280} height={896} className="w-full aspect-[4/5] object-cover" />
+            <Link to="/theology" className="inline-flex items-center gap-2 mt-8 text-sm uppercase tracking-widest text-accent">
+              {t("进入神学栏目", "Enter Theology")} <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
           <div className="md:col-span-7 md:pl-6">
-            <p className="eyebrow mb-3">Theology Forum</p>
-            <h2 className="serif text-4xl md:text-5xl leading-tight">{t("神学争鸣", "A forum for theology in truth and love")}</h2>
+            <p className="eyebrow mb-3">Theology</p>
+            <h2 className="serif text-4xl md:text-5xl leading-tight">
+              {t("圣经真理与当代世界的对话。", "Biblical truth in conversation with today's world.")}
+            </h2>
             <p className="mt-6 text-lg text-foreground/80 leading-relaxed">
               {t(
-                "我们邀请不同传统的神学家与牧者，就当代教会与社会的关键问题展开严谨而温和的讨论：圣经解释、教会与社会、神学家观点。",
-                "We invite theologians and pastors from different traditions to engage rigorously and graciously with today's key questions — Scripture, church and society, voices in conversation."
+                "以圣经与基督教思想为根基，理解文化、教育、领导力、科技与公共生活。",
+                "Exploring Scripture and Christian thought to better understand culture, education, leadership, technology, and public life."
               )}
             </p>
-            <Link to="/theology" className="inline-flex items-center gap-2 mt-10 text-sm uppercase tracking-widest text-accent">
-              {t("进入神学争鸣", "Enter the forum")} <ArrowRight className="h-4 w-4" />
-            </Link>
+
+            <ul className="mt-10 space-y-8">
+              <li>
+                <p className="eyebrow text-foreground/60">Lausanne Movement</p>
+                <a
+                  href="https://lausanne.org/report/state-of-the-great-commission/christian-faith-and-technology"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block mt-2"
+                >
+                  <h3 className="serif text-2xl leading-snug group-hover:text-accent transition-colors">
+                    Christian Faith and Technology
+                  </h3>
+                  <p className="mt-2 text-[0.95rem] text-foreground/75 leading-relaxed">
+                    {t(
+                      "基督徒当如何在忠于圣经真理、维护人的尊严与教会使命的前提下，回应新兴科技？",
+                      "How should Christians engage emerging technologies while remaining faithful to biblical truth, human dignity, and the mission of the Church?"
+                    )}
+                  </p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-accent">
+                    <ExternalLink className="h-3.5 w-3.5" /> Lausanne Movement
+                  </p>
+                </a>
+              </li>
+
+              <li>
+                <p className="eyebrow text-foreground/60">Timothy Dalrymple · Christianity Today</p>
+                <a
+                  href="https://www.christianitytoday.com/2023/06/generative-ai-image-god-artificial-intelligence-editorial/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block mt-2"
+                >
+                  <h3 className="serif text-2xl leading-snug group-hover:text-accent transition-colors">
+                    When We Make Intelligence in Our Image
+                  </h3>
+                  <p className="mt-2 text-[0.95rem] text-foreground/75 leading-relaxed">
+                    {t(
+                      "关于人工智能、创造力，以及在生成式 AI 时代承载神形象之意义的神学反思。",
+                      "A theological reflection on artificial intelligence, creativity, and what it means to bear the image of God in the age of generative AI."
+                    )}
+                  </p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-accent">
+                    <ExternalLink className="h-3.5 w-3.5" /> Christianity Today
+                  </p>
+                </a>
+              </li>
+
+              <li>
+                <p className="eyebrow text-foreground/60">Lausanne Movement</p>
+                <a
+                  href="https://lausanne.org/content/covenant/lausanne-covenant"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block mt-2"
+                >
+                  <h3 className="serif text-2xl leading-snug group-hover:text-accent transition-colors">
+                    The Lausanne Covenant
+                  </h3>
+                  <p className="mt-2 text-[0.95rem] text-foreground/75 leading-relaxed">
+                    {t(
+                      "关于福音、教会、宣教以及基督徒在当代世界之责任的最具影响力的福音派宣言之一。",
+                      "One of the most influential evangelical statements on the Gospel, the Church, mission, and Christian responsibility in the modern world."
+                    )}
+                  </p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-accent">
+                    <ExternalLink className="h-3.5 w-3.5" /> Lausanne Movement
+                  </p>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
+
 
       {/* CONVERSATIONS & EVENTS — dynamic */}
       <section className="bg-primary text-primary-foreground">
