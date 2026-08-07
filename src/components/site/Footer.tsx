@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Ornament } from "./Brand";
 import logoAsset from "@/assets/mbi-logo.png.asset.json";
-import { Mail, MapPin, Send, Github, Twitter, Youtube, Rss } from "lucide-react";
+import { Mail, MapPin, Send, Facebook, Twitter, Youtube } from "lucide-react";
 
 export function Footer() {
   const { t, lang } = useLang();
@@ -53,10 +53,10 @@ export function Footer() {
           </Link>
           <div className="mt-8 flex items-center gap-4 text-stone-warm">
             <a aria-label="Email" href="mailto:INFO.BRIDGEAWAY@GMAIL.COM" className="hover:text-accent transition-colors"><Mail className="h-4 w-4" /></a>
-            <a aria-label="Twitter" href="#" className="hover:text-accent transition-colors"><Twitter className="h-4 w-4" /></a>
-            <a aria-label="YouTube" href="#" className="hover:text-accent transition-colors"><Youtube className="h-4 w-4" /></a>
-            <a aria-label="GitHub" href="#" className="hover:text-accent transition-colors"><Github className="h-4 w-4" /></a>
-            <a aria-label="RSS" href="#" className="hover:text-accent transition-colors"><Rss className="h-4 w-4" /></a>
+            <a aria-label="X" href="https://x.com/Bridgeaway" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors"><Twitter className="h-4 w-4" /></a>
+            <a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61592851834887" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors"><Facebook className="h-4 w-4" /></a>
+            <a aria-label="YouTube" href="https://youtube.com/@bridgeaway2026" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors"><Youtube className="h-4 w-4" /></a>
+
           </div>
         </div>
 

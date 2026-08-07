@@ -9,14 +9,15 @@ import logoAsset from "@/assets/mbi-logo.png.asset.json";
 const nav = [
   { to: "/", zh: "首页", en: "Home" },
   { to: "/about", zh: "关于我们", en: "About" },
+  { to: "/bridge-conversations", zh: "桥梁对话", en: "Bridge Conversations" },
   { to: "/news", zh: "新闻与评论", en: "News & Commentary" },
   { to: "/events", zh: "活动", en: "Events" },
   { to: "/theology", zh: "神学争鸣", en: "Theology" },
-  { to: "/cultural-exchange", zh: "对话与活动", en: "Conversations & Events" },
   { to: "/journal", zh: "MBI 期刊", en: "MBI Journal" },
   { to: "/resources", zh: "资源中心", en: "Resources" },
   { to: "/contact", zh: "联系我们", en: "Contact" },
 ] as const;
+
 
 const LANGS: { code: Lang; label: string }[] = [
   { code: "en", label: "EN" },
