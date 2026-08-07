@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, ExternalLink, Globe2, Heart, Users } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
+import { ConversationsCarousel } from "@/components/site/ConversationsCarousel";
+
 import { useLang } from "@/lib/i18n";
 import { pickLocalized } from "@/lib/pickLocalized";
 import { listPublishedEvents, listPublishedIssues, type PublicEvent } from "@/lib/content.functions";
