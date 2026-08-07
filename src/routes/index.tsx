@@ -50,7 +50,36 @@ function Home() {
 
   return (
     <SiteShell>
+      {/* LATEST INTERVIEW */}
+      <section className="container-prose pt-10 pb-14 md:pt-14">
+        <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+          <div className="md:col-span-7">
+            <ConversationsCarousel />
+          </div>
+          <div className="md:col-span-5">
+            <span className="rule mb-6" />
+            <p className="eyebrow mb-4 text-accent">{t("最新访谈", "Latest MBI Interview")}</p>
+            <h2 className="serif text-4xl md:text-5xl leading-tight">
+              {t("来自《桥梁对话》", "From Bridge Conversations")}
+            </h2>
+            <p className="mt-6 text-foreground/80 leading-relaxed">
+              {t(
+                "跨越文化、基督教传统与当代议题的对话。",
+                "Conversations across cultures, Christian traditions, and contemporary issues."
+              )}
+            </p>
+            <Link
+              to="/bridge-conversations"
+              className="inline-flex items-center gap-2 mt-8 text-sm uppercase tracking-widest text-accent"
+            >
+              {t("进入桥梁对话", "Explore Bridge Conversations")} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* HERO */}
+
       <section className="relative">
         <div className="absolute inset-0">
           <img src={hero} alt="" width={1920} height={1280} className="h-full w-full object-cover" />
