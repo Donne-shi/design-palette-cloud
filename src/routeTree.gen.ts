@@ -19,6 +19,7 @@ import { Route as FaithPublicRouteImport } from './routes/faith-public'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as CulturalExchangeRouteImport } from './routes/cultural-exchange'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as BridgeConversationsRouteImport } from './routes/bridge-conversations'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AccountRouteImport } from './routes/account'
@@ -93,6 +94,11 @@ const CulturalExchangeRoute = CulturalExchangeRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BridgeConversationsRoute = BridgeConversationsRouteImport.update({
+  id: '/bridge-conversations',
+  path: '/bridge-conversations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -228,6 +234,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
+  '/bridge-conversations': typeof BridgeConversationsRoute
   '/contact': typeof ContactRoute
   '/cultural-exchange': typeof CulturalExchangeRoute
   '/events': typeof EventsRouteWithChildren
@@ -264,6 +271,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
+  '/bridge-conversations': typeof BridgeConversationsRoute
   '/contact': typeof ContactRoute
   '/cultural-exchange': typeof CulturalExchangeRoute
   '/events': typeof EventsRouteWithChildren
@@ -302,6 +310,7 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
+  '/bridge-conversations': typeof BridgeConversationsRoute
   '/contact': typeof ContactRoute
   '/cultural-exchange': typeof CulturalExchangeRoute
   '/events': typeof EventsRouteWithChildren
@@ -341,6 +350,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/auth'
+    | '/bridge-conversations'
     | '/contact'
     | '/cultural-exchange'
     | '/events'
@@ -377,6 +387,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/account'
     | '/auth'
+    | '/bridge-conversations'
     | '/contact'
     | '/cultural-exchange'
     | '/events'
@@ -414,6 +425,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/auth'
+    | '/bridge-conversations'
     | '/contact'
     | '/cultural-exchange'
     | '/events'
@@ -452,6 +464,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BridgeConversationsRoute: typeof BridgeConversationsRoute
   ContactRoute: typeof ContactRoute
   CulturalExchangeRoute: typeof CulturalExchangeRoute
   EventsRoute: typeof EventsRouteWithChildren
@@ -540,6 +553,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bridge-conversations': {
+      id: '/bridge-conversations'
+      path: '/bridge-conversations'
+      fullPath: '/bridge-conversations'
+      preLoaderRoute: typeof BridgeConversationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -780,6 +800,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
+  BridgeConversationsRoute: BridgeConversationsRoute,
   ContactRoute: ContactRoute,
   CulturalExchangeRoute: CulturalExchangeRoute,
   EventsRoute: EventsRouteWithChildren,
@@ -800,13 +821,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
