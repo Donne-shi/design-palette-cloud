@@ -10,6 +10,46 @@ export type NewsItem = {
 // Curated Latest News — ordered newest first. Homepage shows the top few.
 export const latestNews: NewsItem[] = [
   {
+    title: "Is Politics Driving Gen Z Away from Church?",
+    category: "Faith & Public Life",
+    summary:
+      "A Billy Graham Center Research Institute study of 2,365 young American adults found that 48% say Christians' support for Donald Trump has made them less likely to attend church. The researchers stop short of calling politics the main driver of disengagement — but the findings raise a sharper question: what happens when the gospel becomes hard to distinguish from a political tribe?",
+    source: "Christian Today",
+    url: "https://www.christiantoday.com/news/is-politics-driving-gen-z-away-from-church-new-study-raises-questions",
+  },
+  {
+    title: "Lord Biggar: Rise of Christian Nationalism May Reflect 'Spiritual Hunger'",
+    category: "Faith & Public Life",
+    summary:
+      "Oxford theologian Lord Nigel Biggar argues that Christian nationalism in the U.S. and Britain may partly express a genuine spiritual hunger — identity, belonging, meaning. He does not endorse it: nations are never sacred, and Christian public engagement requires humility rather than the certainty of possessing the whole truth.",
+    source: "Christian Today",
+    url: "https://www.christiantoday.com/news/lord-biggar-rise-of-christian-nationalism-may-reflect-spiritual-hunger",
+  },
+  {
+    title: "July 4, 1776: The Founding of a Christian Nation?",
+    category: "Faith & Public Life",
+    summary:
+      "As America marks 250 years since the Declaration of Independence, historian Martyn Whittock revisits the most contested question in American religious history. The answer is more complicated than either political side allows — and it forces a distinction between Christian influence on a society and Christian control of a state.",
+    source: "Christian Today",
+    url: "https://www.christiantoday.com/news/july-4-1776-the-founding-of-a-christian-nation",
+  },
+  {
+    title: "Where Have All the Christian World Leaders Gone?",
+    category: "Faith & Public Life",
+    summary:
+      "George Pitcher observes that Christian faith is no longer a default framework among Western political leaders, and asks what societies lose when a moral vocabulary of dignity, justice, and care for the vulnerable fades from public leadership — while Christianity continues to grow across the Global South.",
+    source: "Premier Christianity",
+    url: "https://www.premierchristianity.com/opinion/where-have-all-the-christian-world-leaders-gone/19641.article",
+  },
+  {
+    title: "What Does Jesus Have to Do with Christian Nationalism?",
+    category: "Faith & Public Life",
+    summary:
+      "Brian Stiller distinguishes between wanting Christian values to shape society and using state power to enforce a Christian vision. With religious nationalisms rising worldwide, the question is not whether Christians should have public influence, but what kind of influence reflects the character and way of Jesus.",
+    source: "World Evangelical Alliance",
+    url: "https://worldea.org/what-does-jesus-have-to-do-with-christian-nationalism/",
+  },
+  {
     title: "Catholic Bishops Hold Border Mass Calling for Humane Immigration Policies",
     category: "Church & Society",
     summary:

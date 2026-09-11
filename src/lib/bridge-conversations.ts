@@ -1,3 +1,4 @@
+import bc3 from "@/assets/BC3.png.asset.json";
 import pic3 from "@/assets/Pic3.png.asset.json";
 import pic4 from "@/assets/Pic4.png.asset.json";
 
@@ -25,6 +26,205 @@ export type Conversation = {
 };
 
 export const conversations: Conversation[] = [
+  {
+    id: "christian-patriotism-in-a-divided-america",
+    photo: bc3.url,
+    photoAlt: "Daniel Darling during the MBI Bridge Conversations interview",
+    title: "Christian Patriotism in a Divided America",
+    subtitle: "A Conversation with Daniel Darling",
+    quote: "You can deeply love your country without putting your country in God's place.",
+    info: [
+      { label: "Guest", value: ["Daniel Darling", "Christian Author, Speaker, and Public Theologian"] },
+      { label: "Interviewer", value: ["Julia", "MBI Reporter"] },
+      { label: "Location", value: ["Fort Worth, TX"] },
+      { label: "Date", value: ["July 2026"] },
+    ],
+    watch: {},
+    editorsNote: [
+      "In an increasingly polarized political and cultural environment, the relationship between Christian faith, national identity, patriotism, and nationalism has become an increasingly important question for Christians in public life.",
+      "Daniel Darling, author of In Defense of Christian Patriotism, has spent years exploring this relationship from within the American evangelical tradition. Rather than treating patriotism and Christianity as competing identities, Darling argues that Christians can genuinely love their country while remaining firmly grounded in their identity in Christ.",
+      "This conversation, conducted by Multicultural Bridge Initiative (MBI) at Southwestern Baptist Theological Seminary, revisits these questions from a new perspective. Rather than simply revisiting the arguments of his book, the conversation asks what Darling has come to understand differently since writing it.",
+      "The discussion explores the distinction between Christian patriotism and nationalism, the proper ordering of Christian loves, the global nature of the Church, Christian civic engagement, political polarization, America's complicated history, and the responsibility of Christians to remain engaged in public life without allowing politics to become a substitute for faith.",
+      "For MBI, this conversation also raises a broader question: Can Christians deeply love their own nations while simultaneously recognizing that the body of Christ transcends national borders?",
+    ],
+    aboutGuest: [
+      "Daniel Darling is a Christian author, speaker, and public theologian whose work focuses on Christianity, culture, public life, and the role of Christians in a changing society.",
+      "He is the author of In Defense of Christian Patriotism, in which he explores the relationship between Christian faith and love of country while drawing a distinction between patriotism and nationalism.",
+      "Through his writing, teaching, and public engagement, Darling has encouraged Christians to participate meaningfully in civic life while maintaining their ultimate identity and hope in Christ.",
+      "His work is particularly relevant to ongoing conversations about Christian public witness, political polarization, national identity, and the relationship between faith and culture.",
+    ],
+    transcript: [
+      {
+        part: "Interview Part 1",
+        title: "Christian Patriotism and the Ordering of Our Loves",
+        question:
+          "You published In Defense of Christian Patriotism, and afterward continued to explore patriotism, nationalism, and the role of Christians in public life. Since writing the book, have you come to any new understandings about this issue?",
+        answer: [
+          { text: "I wouldn't say that my basic position has changed since writing the book. If anything, I have become even more convinced of how important it is to distinguish between patriotism and nationalism." },
+          { text: "At the same time, I've become increasingly aware of how difficult it can be to actually live faithfully within that distinction." },
+          { text: "When I wrote In Defense of Christian Patriotism, I wanted to make the case that Christians don't have to choose between loving Christ and loving their country. We can be grateful for our country. We can serve our neighbors. We can participate in public life. And we can genuinely love the place we call home." },
+          { text: "But over the past year, I've increasingly realized that the real challenge isn't simply defining patriotism. The deeper challenge is understanding how to properly order the things we love." },
+          { text: "As Christians, we have many legitimate loves. We love our families, our churches, our communities, and our countries. But all of these loves have to exist under our love for God and our identity in Christ." },
+          { text: "I've also become increasingly convinced that Christian patriotism must be a humble patriotism. It should be able to celebrate the things that are worthy of celebration in our country while also honestly acknowledging where our country has failed." },
+          { text: "And perhaps most importantly, I've been thinking more and more about the global nature of Christianity. The Church of Christ is not an American church. It is not a Chinese church, an African church, or a Thai church. It is a global Church." },
+          { text: "So I can deeply love America without believing that America is more important than other nations. I can be grateful for my country while genuinely celebrating what God is doing among other peoples and in other nations." },
+          { text: "In fact, I think this is one of the great gifts of Christianity: Christianity doesn't erase our national identities; it helps us put those identities in their proper place." },
+          { text: "We need Christians who can say, \u201cI love my country,\u201d but who will not say, \u201cMy country is my ultimate identity.\u201d We also need Christians who, even when they disagree politically, refuse to treat one another as enemies. That is much harder than writing a book about the subject. And perhaps that is where the real work begins." },
+        ],
+      },
+      {
+        part: "Interview Part 2",
+        title: "Patriotism and Nationalism",
+        question: "When you look back at your work on Christian engagement in public life, why do you think this issue remains so important today?",
+        answer: [
+          { text: "I think this issue remains important because we live in a time when different concepts are very easily confused." },
+          { text: "When some people hear the word patriotism, they immediately think of nationalism. Others assume that if a Christian talks about loving his or her country, that person must be turning the nation into an idol. I think both approaches miss something important." },
+          { text: "Christians can love their country. We can be grateful for the place where we were born, raised, or live. We can honor those who have sacrificed for their country. We can want our country to prosper. We can participate in public life. We can work to make our communities better." },
+          { text: "But we must also remember: our country is not our God. Christians belong to Christ first, and only then to a particular nation." },
+          { text: "That is why I wrote this book. I wanted to help Christians rediscover a healthy and humble form of patriotism." },
+        ],
+      },
+      {
+        part: "Interview Part 3",
+        title: "What Makes Patriotism Christian?",
+        question: "How would you explain the difference between Christian patriotism and Christian nationalism in the simplest possible terms?",
+        answer: [
+          { text: "I would say that the key question isn't simply whether you love your country. The key question is: what place does your country occupy in your heart?" },
+          { text: "Patriotism can say, \u201cI love my country, and I want it to become better.\u201d Nationalism can easily become, \u201cMy country is more important than other countries.\u201d That is a very important distinction." },
+          { text: "Healthy Christian patriotism does not require us to look down on other nations. A person can deeply love America while respecting people from China, Thailand, Korea, India, Nigeria, or any other country. Every human being is made in the image of God." },
+          { text: "So loving your country does not require you to hate someone else's country. That is one reason I believe Christian patriotism is compatible with the universality of Christianity." },
+        ],
+      },
+      {
+        part: "Interview Part 4",
+        title: "Faith, Conservatism, and Christian Nationalism",
+        question: "You are a traditional evangelical Christian with generally conservative positions, yet you are very cautious about Christian nationalism. Some might see those as contradictory. How do you respond?",
+        answer: [
+          { text: "I don't think they are contradictory. In fact, I think we need to recover the distinction between conservatism and nationalism." },
+          { text: "A person can believe in traditional marriage, the dignity of human life, religious freedom, family, church, and traditional Christian ethics while still rejecting the idea that national politics should become a form of religion." },
+          { text: "I believe Christians should take public life seriously. But our goal in public life should not be to create a \u201cChristian nation\u201d maintained through political power. We engage in public life because we love our neighbors. There is a significant difference between those two things." },
+        ],
+      },
+      {
+        part: "Interview Part 5",
+        title: "Christian Civic Engagement",
+        question: "You have written about Christian civic engagement. What do you think American Christians most need to recover today?",
+        answer: [
+          { text: "I think we first need to recover a sense of responsibility. A democratic society cannot be sustained by politicians alone. Ordinary Christians have responsibilities too." },
+          { text: "You can serve in your community. You can participate in schools, local government, and charitable organizations. You can help people who are poor. You can protect vulnerable people. You can vote and participate in public conversations." },
+          { text: "Public life isn't just what happens in Washington. It begins in our communities." },
+          { text: "So I don't want Christians to withdraw from public life simply because the political environment is difficult. Instead, we should become even more intentional about participating." },
+        ],
+      },
+      {
+        part: "Interview Part 6",
+        title: "Political Division and Christian Unity",
+        question: "The political environment in America is deeply polarized. Can Christians disagree with one another politically and still remain united?",
+        answer: [
+          { text: "Absolutely. In fact, I think we have to learn how to do that. Christians don't need to agree on every political issue." },
+          { text: "We need to relearn the difference between \u201cI disagree with you\u201d and \u201cYou are my enemy.\u201d Those are completely different things." },
+          { text: "We can disagree deeply about immigration, economic policy, foreign policy, or even presidential candidates. And yet we can still worship together." },
+          { text: "Because our shared identity is not Republican or Democrat. Our shared identity is: we are in Christ." },
+        ],
+      },
+      {
+        part: "Interview Part 7",
+        title: "Christian Public Witness",
+        question: "What do you think is one of the greatest challenges facing American Christians in the public sphere today?",
+        answer: [
+          { text: "One of the greatest challenges is that we can too easily begin to treat political victory as spiritual victory. If a Christian candidate wins, we may think God has won. If a candidate we oppose wins, we may feel that everything is lost." },
+          { text: "But Christianity doesn't understand history that way. Our hope does not come from a president. It does not come from a political party. And it does not come from a nation. Our hope comes from Christ." },
+          { text: "A mature Christian should therefore be able to remain faithful after political defeat and remain humble after political victory." },
+        ],
+      },
+      {
+        part: "Interview Part 8",
+        title: "Telling the Full Story of America",
+        question: "You have emphasized the importance of telling the full story of America. Why is that important for Christians?",
+        answer: [
+          { text: "Because genuine patriotism does not require us to lie. If we love a country, we should be able to tell the truth about its history." },
+          { text: "There are many things in American history that are worthy of gratitude — a tradition of liberty, constitutional government, religious freedom, and people who made enormous sacrifices for these principles. But American history also contains deeply painful and dark chapters. Slavery, racial injustice, and other historical failures have to be taken seriously." },
+          { text: "I don't believe that pointing out a nation's sins means that you don't love that nation. In fact, I think the opposite is true. Mature patriotism can say, \u201cThis is something for which we should be grateful, and this is something for which we need to repent.\u201d" },
+          { text: "That is actually very consistent with Christianity. Christianity has never asked us to deny sin. It asks us to face sin and seek repentance and renewal." },
+        ],
+      },
+      {
+        part: "Interview Part 9",
+        title: "Patriotism, Repentance, and Love",
+        question: "So should Christian patriotism also include repentance?",
+        answer: [
+          { text: "Absolutely. If we really love our country, we shouldn't praise it only on national holidays. When our country does something wrong, we should be willing to say, \u201cThat is wrong.\u201d" },
+          { text: "Real love doesn't mean unconditional praise. Sometimes real love requires telling the truth." },
+          { text: "A parent loves a child and therefore doesn't tell that child that everything he or she does is right. In the same way, Christians who love their country should be willing to help their country become better." },
+        ],
+      },
+      {
+        part: "Interview Part 10",
+        title: "National Identity and Our Identity in Christ",
+        question: "How can Christians prevent national identity from eventually becoming more important than their Christian identity?",
+        answer: [
+          { text: "I think we have to continually remind ourselves: a nation may be a place God has given us, but it is not God." },
+          { text: "Our national identity matters, but it is not our ultimate identity. A Christian can say, \u201cI am an American,\u201d but must also know, \u201cI am first a Christian.\u201d" },
+          { text: "And that identity should actually lead us to greater love for people from other nations, not less. If my patriotism prevents me from loving a Christian from China, Iran, Nigeria, or anywhere else, then something has gone wrong with my patriotism. Because in Christ, we belong to a much larger family." },
+        ],
+      },
+      {
+        part: "Interview Part 11",
+        title: "A Global Church Beyond National Borders",
+        question: "Can multicultural Christian communities become an important way of resisting Christian nationalism?",
+        answer: [
+          { text: "I believe they can. And I think they provide an incredibly important witness." },
+          { text: "When an American Christian can genuinely love a Chinese Christian, a Thai Christian, a Korean Christian, or an African Christian, that person is demonstrating something important: the kingdom of Christ is larger than our national borders." },
+          { text: "That doesn't require us to abandon our cultures. In fact, I believe healthy Christianity allows different cultures to preserve their good traditions. We can have different languages, foods, music, histories, and national identities. And yet we can still become one body in Christ." },
+          { text: "That doesn't erase our differences. It makes our differences part of the community." },
+        ],
+      },
+      {
+        part: "Interview Part 12",
+        title: "Patriotism Without American-Centered Christianity",
+        question: "So the Christian patriotism you are describing is not a form of American-centered Christianity?",
+        answer: [
+          { text: "No. I believe Christians can deeply love their own country while refusing to believe that their country is the center of the world. That is an important distinction." },
+          { text: "I love America. But I also want Americans to learn from other countries. I want American Christians to know Christians from around the world." },
+          { text: "Because when we actually get to know people from other places, we discover something: they love their families. They want a future for their children. They want peace for their countries. They worship Christ in their churches." },
+          { text: "That can help us move beyond many of the artificial divisions between \u201cus\u201d and \u201cthem.\u201d" },
+        ],
+      },
+      {
+        part: "Interview Part 13",
+        title: "Young Christians and Public Life",
+        question: "If you could give one piece of advice to young Christians who are deeply disappointed by politics and considering withdrawing from public life altogether, what would you tell them?",
+        answer: [
+          { text: "I would tell them: don't withdraw. But don't make politics your religion either." },
+          { text: "You can participate. You can vote. You can serve. You can engage in public conversations. You can speak up for the things you believe are right." },
+          { text: "But never forget that your neighbor is not your enemy. And don't treat any political leader as a messiah. No president can save America. No political party can save America. Ultimately, only Christ can save." },
+          { text: "So we can take politics seriously, but we must participate in politics as Christians." },
+        ],
+      },
+      {
+        part: "Interview Part 14",
+        title: "A Final Word on Christian Patriotism",
+        question: "If you were to summarize the central message of In Defense of Christian Patriotism for Christians around the world in one sentence, what would you say?",
+        answer: [
+          { text: "I would probably say: you can deeply love your country without putting your country in God's place." },
+          { text: "You can be grateful for your country. You can serve it. You can want it to become better. You can honestly acknowledge its failures. You can work for its future. And at the same time, you can love people from other countries." },
+          { text: "Because your Christian identity does not make your love smaller by limiting it to one nation. It actually expands your love to the whole world." },
+        ],
+      },
+      {
+        part: "Closing Reflection",
+        title: "Julia Li, MBI",
+        question: "What kind of love is your patriotism producing?",
+        answer: [
+          { text: "Thank you, Daniel. Perhaps this is one of the things we most need to rediscover today: Christianity does not require us to choose between loving our country and loving our neighbor." },
+          { text: "The deeper question is not simply, \u201cDo you love your country?\u201d It is, \u201cWhat kind of love is your patriotism producing?\u201d" },
+          { text: "If patriotism makes us more humble, more willing to serve, more honest about our own country, and more willing to love people from other nations, then it can become a genuine public virtue." },
+          { text: "But if it leads us to believe that our nation is superior to others, if it replaces God with the state, or if it allows politics to replace the gospel, then we have crossed an important line." },
+          { text: "Perhaps Christian patriotism begins with gratitude, but it must ultimately lead us to love." },
+        ],
+      },
+    ],
+  },
   {
     id: "faith-peace-future-of-asia",
     photo: pic3.url,
