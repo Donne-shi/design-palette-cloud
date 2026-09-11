@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import bc3 from "@/assets/BC3.png.asset.json";
 import pic1 from "@/assets/Pic1.png.asset.json";
 import pic2 from "@/assets/Pic_2.png.asset.json";
 import pic5 from "@/assets/Pic5.png.asset.json";
 import pic6 from "@/assets/pic_6.png.asset.json";
 
 const slides = [
+  { src: bc3.url, alt: "Bridge Conversations — Christian Patriotism in a Divided America, with Daniel Darling" },
   { src: pic1.url, alt: "Bridge Conversations — interview with Keith Sanders" },
   { src: pic2.url, alt: "Bridge Conversations — Faith, Peace, and the Future of Asia" },
   { src: pic5.url, alt: "MBI — Interviews, Events, Content" },
