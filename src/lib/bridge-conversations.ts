@@ -1,3 +1,4 @@
+import bc3 from "@/assets/BC3.png.asset.json";
 import pic3 from "@/assets/Pic3.png.asset.json";
 import pic4 from "@/assets/Pic4.png.asset.json";
 
