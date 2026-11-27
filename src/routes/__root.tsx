@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LangProvider } from "@/lib/i18n";
 import { Toaster } from "@/components/ui/sonner";
+import logo from "@/assets/mbi-logo.png";
 
 function NotFoundComponent() {
   return (
@@ -68,13 +69,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "Multicultural Bridge Initiative" },
       { property: "og:description", content: "A platform for Gospel-centered, cross-cultural dialogue and public engagement." },
       { name: "twitter:description", content: "A platform for Gospel-centered, cross-cultural dialogue and public engagement." },
-      { property: "og:image", content: "https://bridgeaway.org/__l5e/assets-v1/62b34776-53ed-4ff0-9d36-54ec88612a7f/mbi-logo.png" },
-      { name: "twitter:image", content: "https://bridgeaway.org/__l5e/assets-v1/62b34776-53ed-4ff0-9d36-54ec88612a7f/mbi-logo.png" },
+      { property: "og:image", content: logo },
+      { name: "twitter:image", content: logo },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/62b34776-53ed-4ff0-9d36-54ec88612a7f/mbi-logo.png" },
-      { rel: "apple-touch-icon", href: "/__l5e/assets-v1/62b34776-53ed-4ff0-9d36-54ec88612a7f/mbi-logo.png" },
+      { rel: "icon", type: "image/png", href: logo },
+      { rel: "apple-touch-icon", href: logo },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" },

@@ -3,7 +3,8 @@ import { SiteShell, PageHero } from "@/components/site/SiteShell";
 import { useLang } from "@/lib/i18n";
 import { ExternalLink, Newspaper, MessagesSquare, Mic, Globe2, Landmark, GraduationCap } from "lucide-react";
 import { useState } from "react";
-import { latestNews, type NewsItem } from "@/lib/news-content";
+import { faithPublicLife, latestNews, type NewsItem } from "@/lib/news-content";
+import { FaithPublicLifeText } from "@/components/site/FaithPublicLifeText";
 
 export const Route = createFileRoute("/news/")({
   head: () => ({
@@ -76,21 +77,6 @@ const cultureSociety: Item[] = [
     source: "First Things", url: "https://firstthings.com/" },
 ];
 
-const publicLife: Item[] = [
-  { title: "How to Be More Public with Your Faith",
-    summary: "Tim Keller explores why many Christians hesitate to speak openly about their faith in secular culture — and how Gospel-shaped humility grounds meaningful public witness.",
-    source: "The Gospel Coalition", url: "https://www.thegospelcoalition.org/article/public-faith/" },
-  { title: "Reflections on Faith and Politics",
-    summary: "How Christians can engage politics without losing the Gospel — resisting both quietism and partisan capture.",
-    source: "Gospel in Life", url: "https://gospelinlife.com/" },
-  { title: "Patriotism, Race, and the Credit of Love",
-    summary: "Peter Meilaender reflects on patriotism and national identity — arguing for a public responsibility rooted in love of neighbor and the common good.",
-    source: "Faith and Public Life", url: "https://faithandpubliclife.com/category/essays/" },
-  { title: "Building a Humane Economy",
-    summary: "A Christian vision of economic life that centers human dignity, work, and the common good rather than efficiency alone.",
-    source: "Faith and Public Life", url: "https://faithandpubliclife.com/category/essays/" },
-];
-
 const education: Item[] = [
   { title: "Preparing the Next Generation of Leaders for Christian Higher Education",
     summary: "How Christian colleges and universities can cultivate leaders committed to academic excellence, character, and Christ.",
@@ -124,7 +110,7 @@ const TABS = [
     items: cultureSociety },
   { key: "public", Icon: Landmark, zh: "信仰与公共生活", en: "Faith & Public Life",
     zhIntro: "信仰如何在政治、经济与公共生活中作见证。", enIntro: "How Christian faith bears witness in politics, economics, and public life — with humility and hope.",
-    items: publicLife },
+    items: faithPublicLife },
   { key: "education", Icon: GraduationCap, zh: "教育与领导力", en: "Education & Leadership",
     zhIntro: "为教育者、学生和领袖装备智慧与远见。", enIntro: "Education shapes character, and leadership shapes communities. We share insights, research, and conversations that equip educators, students, and leaders to serve with wisdom, integrity, and a Gospel-centered vision.",
     items: education },
@@ -133,6 +119,7 @@ const TABS = [
 function NewsPage() {
   const { t } = useLang();
   const [active, setActive] = useState<string>("latest");
+  const [expandedArticle, setExpandedArticle] = useState<number | null>(null);
   const tab = TABS.find((x) => x.key === active) ?? TABS[0];
   const ActiveIcon = tab.Icon;
 
@@ -194,6 +181,18 @@ function NewsPage() {
                 <div className="md:col-span-10">
                   <h3 className="serif text-2xl md:text-[1.65rem] leading-snug">{item.title}</h3>
                   <p className="mt-3 text-foreground/80 leading-relaxed">{item.summary}</p>
+                  {item.fullTextId && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedArticle(expandedArticle === item.fullTextId ? null : item.fullTextId ?? null)}
+                        className="mt-5 text-sm uppercase tracking-widest text-accent hover:underline"
+                      >
+                        {expandedArticle === item.fullTextId ? t("收起全文", "Show less") : t("阅读更多", "Read more")}
+                      </button>
+                      {expandedArticle === item.fullTextId && <FaithPublicLifeText key={item.fullTextId} articleNumber={item.fullTextId} />}
+                    </>
+                  )}
                   <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     {item.source && item.url && (
                       <a

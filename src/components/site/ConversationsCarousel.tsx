@@ -1,18 +1,31 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import bc3 from "@/assets/BC3.png.asset.json";
-import pic1 from "@/assets/Pic1.png.asset.json";
-import pic2 from "@/assets/Pic_2.png.asset.json";
-import pic5 from "@/assets/Pic5.png.asset.json";
-import pic6 from "@/assets/pic_6.png.asset.json";
+import bc3 from "@/assets/carousel/BC3.png";
+import pic1 from "@/assets/carousel/Pic1.png";
+import pic2 from "@/assets/carousel/Pic_2.png";
+import pic5 from "@/assets/carousel/Pic5.png";
+import pic6 from "@/assets/carousel/pic_6.png";
+import franciscoPhoto from "@/assets/bridge-conversations/francisco-carin.png";
+import gianniPhoto from "@/assets/bridge-conversations/gianni-criveller.png";
 
 const slides = [
-  { src: bc3.url, alt: "Bridge Conversations — Christian Patriotism in a Divided America, with Daniel Darling" },
-  { src: pic1.url, alt: "Bridge Conversations — interview with Keith Sanders" },
-  { src: pic2.url, alt: "Bridge Conversations — Faith, Peace, and the Future of Asia" },
-  { src: pic5.url, alt: "MBI — Interviews, Events, Content" },
-  { src: pic6.url, alt: "Bridge Conversations — Bridging faith, building understanding" },
+  {
+    src: franciscoPhoto,
+    alt: "Father Francisco Carin, CMF, speaking at a Bridge Conversations panel",
+    href: "/bridge-conversations#seeking-unity-francisco-carin",
+    fit: "contain",
+  },
+  {
+    src: gianniPhoto,
+    alt: "Professor Gianni Criveller speaking at a Bridge Conversations panel",
+    href: "/bridge-conversations#seeking-unity-gianni-criveller",
+    fit: "contain",
+  },
+  { src: bc3, alt: "Bridge Conversations — Christian Patriotism in a Divided America, with Daniel Darling", href: "/bridge-conversations#christian-patriotism-in-a-divided-america" },
+  { src: pic1, alt: "Bridge Conversations — interview with Keith Sanders", href: "/bridge-conversations#faithful-leadership-in-a-changing-culture" },
+  { src: pic2, alt: "Bridge Conversations — Faith, Peace, and the Future of Asia", href: "/bridge-conversations#faith-peace-future-of-asia" },
+  { src: pic5, alt: "MBI — Interviews, Events, Content", href: "/bridge-conversations" },
+  { src: pic6, alt: "Bridge Conversations — Bridging faith, building understanding", href: "/bridge-conversations" },
 ];
 
 export function ConversationsCarousel() {
@@ -25,7 +38,7 @@ export function ConversationsCarousel() {
 
   return (
     <div className="relative group overflow-hidden bg-secondary/40">
-      <Link to="/bridge-conversations" className="block">
+      <a href={slides[i].href} aria-label={`Read: ${slides[i].alt}`} className="block">
         <div className="relative aspect-[3/2]">
           {slides.map((s, idx) => (
             <img
@@ -33,11 +46,11 @@ export function ConversationsCarousel() {
               src={s.src}
               alt={s.alt}
               loading={idx === 0 ? "eager" : "lazy"}
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${idx === i ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 h-full w-full ${s.fit === "contain" ? "object-contain" : "object-cover"} transition-opacity duration-700 ${idx === i ? "opacity-100" : "opacity-0"}`}
             />
           ))}
         </div>
-      </Link>
+      </a>
 
       <button
         aria-label="Previous slide"

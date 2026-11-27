@@ -1,6 +1,6 @@
-import bc3 from "@/assets/BC3.png.asset.json";
-import pic3 from "@/assets/Pic3.png.asset.json";
-import pic4 from "@/assets/Pic4.png.asset.json";
+import danielDarling from "@/assets/carousel/daniel-darling.png";
+import pic3 from "@/assets/carousel/Pic3.png";
+import pic4 from "@/assets/carousel/Pic4.png";
 
 export type TranscriptBlock = { role?: string; text: string };
 export type TranscriptSection = {
@@ -28,7 +28,7 @@ export type Conversation = {
 export const conversations: Conversation[] = [
   {
     id: "christian-patriotism-in-a-divided-america",
-    photo: bc3.url,
+    photo: danielDarling,
     photoAlt: "Daniel Darling during the MBI Bridge Conversations interview",
     title: "Christian Patriotism in a Divided America",
     subtitle: "A Conversation with Daniel Darling",
@@ -227,7 +227,7 @@ export const conversations: Conversation[] = [
   },
   {
     id: "faith-peace-future-of-asia",
-    photo: pic3.url,
+    photo: pic3,
     photoAlt: "Most Rev. Archbishop Bejoy Nicephorus D'Cruze, OMI, during the MBI interview",
     title: "Faith, Peace, and the Future of Asia",
     subtitle: "A Conversation with Most Rev. Archbishop Bejoy Nicephorus D'Cruze, OMI",
@@ -316,7 +316,7 @@ export const conversations: Conversation[] = [
   },
   {
     id: "faithful-leadership-in-a-changing-culture",
-    photo: pic4.url,
+    photo: pic4,
     photoAlt: "Pastor Keith Sanders during the MBI interview",
     title: "Faithful Leadership in a Changing Culture",
     subtitle: "A Conversation with Pastor Keith Sanders",

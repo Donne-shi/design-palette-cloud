@@ -12,7 +12,15 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // auth webhook, cron) can read SUPABASE_SERVICE_ROLE_KEY, LOVABLE_API_KEY, etc.
 // Do NOT expose these to the client — only mirror into process.env on the server.
 const serverEnv = loadEnv(process.env.NODE_ENV || "development", process.cwd(), "");
-Object.assign(process.env, serverEnv);
+// Leave VITE_* variables for Vite to load from the active build mode. Injecting
+// them here would lock the browser bundle to values from .env (the legacy
+// Lovable project) and override .env.preview during a migration build.
+Object.assign(
+  process.env,
+  Object.fromEntries(
+    Object.entries(serverEnv).filter(([key]) => !key.startsWith("VITE_")),
+  ),
+);
 
 export default defineConfig({
   tanstackStart: {

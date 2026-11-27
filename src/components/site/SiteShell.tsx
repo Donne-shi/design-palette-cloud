@@ -18,8 +18,8 @@ export function PageHero({ eyebrow, titleZh, titleEn, lead }: { eyebrow?: string
   // titleEn is kept for backward compatibility but no longer rendered.
   void titleEn;
   return (
-    <section className="border-b border-border/70 bg-secondary/30">
-      <div className="container-prose py-20 md:py-28">
+    <section className="section-masthead">
+      <div className="container-prose py-12 md:py-20">
         {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
         <h1 className="serif text-4xl md:text-6xl leading-[1.05] text-foreground max-w-3xl">{titleZh}</h1>
         <Ornament className="mt-8" />

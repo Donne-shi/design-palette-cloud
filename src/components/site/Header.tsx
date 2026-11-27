@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, Globe, ChevronDown, User, LogOut } from "lucide-react";
 import { useLang, type Lang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
-import logoAsset from "@/assets/mbi-logo.png.asset.json";
+import logo from "@/assets/mbi-logo.png";
 
 
 const nav = [
@@ -57,16 +57,16 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="container-prose flex items-center justify-between h-16 lg:h-20">
+      <div className="container-prose max-w-[92rem] flex items-center justify-between gap-3 h-16 xl:h-20">
         <Link to="/" className="flex items-center gap-3 group">
-          <img src={logoAsset.url} alt="Multicultural Bridge Initiative" width={48} height={48} className="h-10 w-auto lg:h-12" />
+          <img src={logo} alt="Multicultural Bridge Initiative" width={48} height={48} className="h-10 w-auto lg:h-12" />
           <span className="leading-tight hidden sm:block">
             <span className="block font-serif text-base lg:text-lg text-foreground">{t("多元文化桥梁计划", "Multicultural Bridge Initiative")}</span>
             <span className="block text-[10px] tracking-[0.2em] uppercase text-stone-warm">MBI · Building Bridges</span>
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7 text-[13px] text-foreground/85">
+        <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap text-sm text-foreground/85">
           {nav.slice(1).map((n) => (
             <Link
               key={n.to}
@@ -155,7 +155,7 @@ export function Header() {
           )}
 
           <button
-            className="lg:hidden p-2 -mr-2"
+            className="xl:hidden p-2 -mr-2"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -165,7 +165,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border/70 bg-background">
+        <div className="xl:hidden border-t border-border/70 bg-background">
           <nav className="container-prose py-4 grid gap-1">
             {nav.map((n) => (
               <Link

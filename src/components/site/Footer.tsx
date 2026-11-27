@@ -4,7 +4,7 @@ import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Ornament } from "./Brand";
-import logoAsset from "@/assets/mbi-logo.png.asset.json";
+import logo from "@/assets/mbi-logo.png";
 import { Mail, MapPin, Send, Facebook, Twitter, Youtube } from "lucide-react";
 
 export function Footer() {
@@ -32,7 +32,7 @@ export function Footer() {
       <div className="container-prose pt-16 pb-12 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="flex items-center gap-3 text-accent">
-            <img src={logoAsset.url} alt="Multicultural Bridge Initiative" width={44} height={44} className="h-11 w-auto" />
+            <img src={logo} alt="Multicultural Bridge Initiative" width={44} height={44} className="h-11 w-auto" />
             <Ornament className="hidden sm:flex" />
           </div>
           <p className="eyebrow mt-6 text-accent">Truth · Grace · Understanding</p>

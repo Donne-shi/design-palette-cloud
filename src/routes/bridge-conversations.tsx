@@ -4,6 +4,8 @@ import { ChevronDown, Youtube, Facebook, Play } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Ornament } from "@/components/site/Brand";
 import { conversations, type Conversation } from "@/lib/bridge-conversations";
+import { BridgeConversationDocument } from "@/components/site/BridgeConversationDocument";
+import { bridgeConversationDocuments, type BridgeConversationDocument as DocumentInterview } from "@/lib/bridge-conversation-documents";
 
 export const Route = createFileRoute("/bridge-conversations")({
   head: () => ({
@@ -182,6 +184,35 @@ function ConversationBlock({ c, index }: { c: Conversation; index: number }) {
   );
 }
 
+function DocumentConversationBlock({ item }: { item: DocumentInterview }) {
+  return (
+    <article id={item.id} className="border-t border-border/70 pt-14 scroll-mt-24">
+      <div className="grid gap-10 md:grid-cols-12 md:items-start">
+        <div className="md:col-span-5">
+          <div className="overflow-hidden bg-secondary/40">
+            <img src={item.photo} alt={item.photoAlt} loading="lazy" className="w-full h-auto object-cover" />
+          </div>
+        </div>
+
+        <div className="md:col-span-7">
+          <p className="eyebrow text-accent">MBI Interview</p>
+          <h2 className="serif text-3xl md:text-4xl leading-tight mt-3">{item.title}</h2>
+          <p className="mt-3 text-base text-foreground/80">{item.subtitle}</p>
+          <p className="mt-6 text-base leading-relaxed text-foreground/80 border-l-2 border-accent/60 pl-4">
+            {item.preview}
+          </p>
+
+          <div className="mt-8">
+            <Disclosure label="Read More" openLabel="Show Less">
+              <BridgeConversationDocument path={item.documentPath} />
+            </Disclosure>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function BridgeConversations() {
   return (
     <SiteShell>
@@ -197,6 +228,9 @@ function BridgeConversations() {
       </section>
 
       <div className="container-prose space-y-20 pb-24">
+        {bridgeConversationDocuments.map((item) => (
+          <DocumentConversationBlock key={item.id} item={item} />
+        ))}
         {conversations.map((c, i) => (
           <ConversationBlock key={c.id} c={c} index={i} />
         ))}
@@ -206,6 +240,17 @@ function BridgeConversations() {
         <div className="container-prose py-16">
           <p className="eyebrow mb-6">Related Bridge Conversations</p>
           <ul className="space-y-4">
+            {bridgeConversationDocuments.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="group flex items-start gap-3">
+                  <Play className="h-4 w-4 mt-1 text-accent shrink-0" />
+                  <span className="serif text-lg text-foreground group-hover:text-accent transition-colors">
+                    {item.title}
+                    <span className="text-foreground/60"> — {item.subtitle.split(",")[0]}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
             {conversations.map((c) => (
               <li key={c.id}>
                 <a href={`#${c.id}`} className="group flex items-start gap-3">

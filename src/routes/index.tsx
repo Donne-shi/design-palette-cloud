@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowRight, BookOpen, ExternalLink, Globe2, Heart, Users } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ConversationsCarousel } from "@/components/site/ConversationsCarousel";
@@ -6,7 +7,9 @@ import { ConversationsCarousel } from "@/components/site/ConversationsCarousel";
 import { useLang } from "@/lib/i18n";
 import { pickLocalized } from "@/lib/pickLocalized";
 import { listPublishedEvents, listPublishedIssues, type PublicEvent } from "@/lib/content.functions";
-import { latestNews } from "@/lib/news-content";
+import { archivedHomepageNews, faithPublicLife } from "@/lib/news-content";
+import { FaithPublicLifeText } from "@/components/site/FaithPublicLifeText";
+import { bridgeConversationDocuments } from "@/lib/bridge-conversation-documents";
 import hero from "@/assets/hero.jpg";
 import theologyImg from "@/assets/theology.jpg";
 import journalImg from "@/assets/journal.jpg";
@@ -48,9 +51,10 @@ function fmtDate(s: string | null | undefined) {
 function Home() {
   const { t, lang } = useLang();
   const { events, latestIssue } = Route.useLoaderData();
-  const newsItems = latestNews.slice(0, 5);
-  const earlierNews = latestNews.slice(5, 9);
+  const newsItems = faithPublicLife;
+  const earlierNews = archivedHomepageNews.slice(0, 4);
   const [showEarlier, setShowEarlier] = useState(false);
+  const [expandedArticle, setExpandedArticle] = useState<number | null>(null);
 
   return (
     <SiteShell>
@@ -80,6 +84,47 @@ function Home() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* NEW BRIDGE CONVERSATIONS */}
+      <section className="container-prose pb-16 md:pb-20">
+        <div className="flex items-end justify-between gap-6 mb-8">
+          <div>
+            <p className="eyebrow mb-3 text-accent">Bridge Conversations</p>
+            <h2 className="serif text-3xl md:text-4xl leading-tight">
+              Seeking Unity in the Chinese Church Amid Differences
+            </h2>
+          </div>
+          <Link to="/bridge-conversations" className="hidden sm:inline-flex items-center gap-2 text-sm uppercase tracking-widest text-accent shrink-0">
+            {t("查看访谈", "View Interviews")} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          {bridgeConversationDocuments.map((item) => (
+            <article key={item.id}>
+              <a href={`/bridge-conversations#${item.id}`} aria-label={`Read interview with ${item.subtitle.split(",")[0]}`} className="group block overflow-hidden bg-secondary/40">
+                <img
+                  src={item.photo}
+                  alt={item.photoAlt}
+                  loading="lazy"
+                  width={1448}
+                  height={1086}
+                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </a>
+              <p className="eyebrow mt-5 text-accent">{item.subtitle.split(",")[0]}</p>
+              <a href={`/bridge-conversations#${item.id}`} className="group block">
+                <h3 className="serif text-2xl md:text-3xl mt-2 leading-snug group-hover:text-accent transition-colors">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm text-foreground/70">{item.subtitle.split(",").slice(0, 2).join(",")}</p>
+              </a>
+            </article>
+          ))}
+        </div>
+        <Link to="/bridge-conversations" className="sm:hidden inline-flex items-center gap-2 mt-7 text-sm uppercase tracking-widest text-accent">
+          {t("查看访谈", "View Interviews")} <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
 
       {/* HERO */}
@@ -195,24 +240,60 @@ function Home() {
           <ul className="divide-y divide-border/70">
             {newsItems.map((n, i) => (
               <li key={i} className="py-7 first:pt-0">
-                <a
-                  href={n.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block"
-                >
+                <div className="group block">
                   {n.category && <p className="eyebrow text-foreground/60">{n.category}{n.source ? ` · ${n.source}` : ""}</p>}
                   <h3 className="serif text-2xl md:text-3xl mt-2 leading-snug group-hover:text-accent transition-colors">{n.title}</h3>
                   <p className="mt-3 text-[0.95rem] text-foreground/75 leading-relaxed line-clamp-2 max-w-3xl">{n.summary}</p>
-                  {n.source && (
+                  {n.source && n.url && (
+                    <a href={n.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm text-accent hover:underline">
+                      <ExternalLink className="h-3.5 w-3.5" /> {n.source}
+                    </a>
+                  )}
+                  {n.fullTextId && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedArticle(expandedArticle === n.fullTextId ? null : n.fullTextId ?? null)}
+                        className="mt-4 block text-sm uppercase tracking-widest text-accent hover:underline"
+                      >
+                        {expandedArticle === n.fullTextId ? t("收起全文", "Show less") : t("阅读更多", "Read more")}
+                      </button>
+                      {expandedArticle === n.fullTextId && <FaithPublicLifeText key={n.fullTextId} articleNumber={n.fullTextId} />}
+                    </>
+                  )}
+                  {!n.fullTextId && n.source && (
                     <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-accent">
                       <ExternalLink className="h-3.5 w-3.5" /> {n.source}
                     </p>
                   )}
-                </a>
+                </div>
               </li>
             ))}
           </ul>
+          {earlierNews.length > 0 && (
+            <div className="mt-8">
+              <button
+                type="button"
+                onClick={() => setShowEarlier((value) => !value)}
+                className="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-accent hover:underline"
+              >
+                {showEarlier ? t("收起旧文章", "Show less") : t("阅读更多", "Read more")} <ArrowRight className={`h-4 w-4 transition-transform ${showEarlier ? "rotate-90" : ""}`} />
+              </button>
+              {showEarlier && (
+                <ul className="mt-8 divide-y divide-border/70 border-t border-border/70 pt-8">
+                  {earlierNews.map((n) => (
+                    <li key={n.title} className="py-6 first:pt-0">
+                      <a href={n.url} target="_blank" rel="noopener noreferrer" className="group block">
+                        {n.category && <p className="eyebrow text-foreground/60">{n.category}{n.source ? ` · ${n.source}` : ""}</p>}
+                        <h3 className="serif text-xl md:text-2xl mt-2 leading-snug group-hover:text-accent transition-colors">{n.title}</h3>
+                        <p className="mt-2 text-sm text-foreground/75 leading-relaxed max-w-3xl">{n.summary}</p>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
           <div className="mt-10 sm:hidden">
             <Link to="/news" className="inline-flex text-sm uppercase tracking-widest text-accent items-center gap-1.5">
               {t("查看全部", "View all")} <ArrowRight className="h-4 w-4" />
